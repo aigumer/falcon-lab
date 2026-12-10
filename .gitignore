@@ -1,1 +1,20 @@
-/dataset/*
+# IDE
+.vscode/
+
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+
+# Input data
+dataset/
+
+# Build output
+output/*
+!output/.gitkeep
+
+# Spark local artifacts
+spark-warehouse/
+metastore_db/
+derby.log

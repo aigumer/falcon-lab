@@ -1,0 +1,8 @@
+input_path: "dataset"
+output_path: "output"
+external_path: "external"
+default_date: "2026-10-25"
+spark:
+  app_name: "falcon-dwh"
+  shuffle_partitions: 10
+  driver_memory: "4g"
