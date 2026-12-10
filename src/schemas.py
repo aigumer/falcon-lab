@@ -1,30 +1,4 @@
-"""Explicit StructType definitions for all 15 input tables.
-
-Sources (all relative to ``{input_path}/dt=YYYY-MM-DD/``):
-  requests             -> requests/*.jsonl.gz        JSON lines (gzip)
-  impressions          -> impressions/*.parquet      Parquet
-  clicks               -> clicks/*.parquet           Parquet
-  postbacks            -> postbacks/*.parquet        Parquet
-  orders               -> orders.csv                 CSV with header
-  placement            -> dims/placement.csv         CSV with header
-  site                 -> dims/site.csv              CSV with header
-  publisher            -> dims/publisher.csv         CSV with header
-  platform             -> dims/platform.csv          CSV with header
-  category             -> dims/category.csv          CSV with header
-  banner               -> dims/banner.csv            CSV with header
-  campaign             -> dims/campaign.csv          CSV with header
-  advertiser           -> dims/advertiser.csv        CSV with header
-  site_enrichment      -> enrichment/site_enrichment.jsonl
-  campaign_enrichment  -> enrichment/campaign_enrichment.jsonl
-
-Staging keeps every field nullable on purpose: the layer is a faithful copy of
-what arrived, so logical keys are documented by TABLE_GRAIN_KEYS but not
-enforced here. CSV booleans (``t``/``f``) are staged as StringType because
-Spark's CSV reader maps ``t``/``f`` to NULL under BooleanType; Phase 2 casts
-them. ``requests.data`` stays a raw JSON string (its nested key spelling varies
-by store integration). Money is DoubleType because the dictionary specifies
-float/double, not decimal.
-"""
+"""Explicit StructType definitions for all input tables."""
 
 from pyspark.sql.types import (
     BooleanType,

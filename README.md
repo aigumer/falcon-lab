@@ -2,22 +2,15 @@
 
 ## How to run
 
-TODO: document environment setup, config, and the `python main.py --date YYYY-MM-DD` entry point.
-
-Commands used so far:
-
 ```bash
 python main.py --date 2026-08-24 --layer staging
-python main.py --date 2026-08-25 --layer staging
 ```
-
-All paths come from `config.yaml` (`input_path`, `output_path`, `external_path`).
 
 ## Architecture
 
 TODO: describe the warehouse and mart layers.
 
-Current layers: `src/staging` (implemented), `src/warehouse`, `src/mart` (pending).
+Current layers: `src/staging`, `src/warehouse`, `src/mart`.
 Staging writes one Delta table per source table under `{output_path}/staging/{table}`,
 partitioned by `dt`, with tracing columns `_source_file` and `_ingest_ts`.
 Loads are idempotent via `replaceWhere` on the `dt` partition.
