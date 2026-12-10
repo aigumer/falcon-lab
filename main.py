@@ -3,16 +3,33 @@
 from __future__ import annotations
 
 import argparse
+import os
 
 from src.config import load_config
 from src.spark_session import get_spark
+from src.staging.load import load_day
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Falcon data warehouse")
     parser.add_argument("--date", default=None, help="Processing date (YYYY-MM-DD)")
     parser.add_argument("--config", default="config.yaml", help="Path to config.yaml")
+    parser.add_argument(
+        "--layer",
+        choices=["staging", "warehouse", "mart", "all"],
+        default="staging",
+        help="Layer to build (default: staging)",
+    )
     return parser.parse_args()
+
+
+def print_staging_summary(date: str, summary: dict) -> None:
+    print(f"\nstaging summary for dt={date}")
+    print(f"{'table':<24}{'status':<10}{'rows':>10}")
+    for table_name, info in summary.items():
+        print(f"{table_name:<24}{info['status']:<10}{info['rows']:>10}")
+    total = sum(info["rows"] for info in summary.values())
+    print(f"{'TOTAL':<24}{'':<10}{total:>10}")
 
 
 def main() -> int:
@@ -22,6 +39,16 @@ def main() -> int:
 
     spark = get_spark(config)
     print(f"started: date={date}, spark={spark.version}")
+
+    if args.layer in ("staging", "all"):
+        day_path = os.path.join(config["input_path"], f"dt={date}")
+        staging_base = os.path.join(config["output_path"], "staging")
+        summary = load_day(spark, day_path, staging_base, date)
+        print_staging_summary(date, summary)
+
+    if args.layer in ("warehouse", "mart", "all"):
+        print(f"[main] layer '{args.layer}' beyond staging is not implemented yet")
+
     spark.stop()
     return 0
 
