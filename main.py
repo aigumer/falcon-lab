@@ -8,6 +8,7 @@ import os
 from src.config import load_config
 from src.spark_session import get_spark
 from src.staging.load import load_day
+from src.warehouse.dimensions import build_dimensions
 
 
 def parse_args() -> argparse.Namespace:
@@ -32,6 +33,31 @@ def print_staging_summary(date: str, summary: dict) -> None:
     print(f"{'TOTAL':<24}{'':<10}{total:>10}")
 
 
+def print_warehouse_summary(
+    spark,
+    config: dict,
+    date: str,
+    results: dict,
+) -> None:
+    print(f"\nwarehouse summary for snapshot_date={date}")
+    print(f"{'table':<18}{'rows':>10}")
+    for table_name, rows in results.items():
+        print(f"{table_name:<18}{rows:>10}")
+
+    warehouse_base = os.path.join(config["output_path"], "warehouse")
+    print("snapshots currently in Delta:")
+    for table_name in results:
+        df = spark.read.format("delta").load(os.path.join(warehouse_base, table_name))
+        parts = [
+            f"{row['snapshot_date']}={row['count']}"
+            for row in df.groupBy("snapshot_date")
+            .count()
+            .orderBy("snapshot_date")
+            .toLocalIterator()
+        ]
+        print(f"  {table_name}: {', '.join(parts)}")
+
+
 def main() -> int:
     args = parse_args()
     config = load_config(args.config)
@@ -46,8 +72,12 @@ def main() -> int:
         summary = load_day(spark, day_path, staging_base, date)
         print_staging_summary(date, summary)
 
-    if args.layer in ("warehouse", "mart", "all"):
-        print(f"[main] layer '{args.layer}' beyond staging is not implemented yet")
+    if args.layer in ("warehouse", "all"):
+        results = build_dimensions(spark, config, date)
+        print_warehouse_summary(spark, config, date, results)
+
+    if args.layer == "mart":
+        print("[main] layer 'mart' is not implemented yet")
 
     spark.stop()
     return 0
