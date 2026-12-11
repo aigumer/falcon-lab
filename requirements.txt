@@ -6,3 +6,6 @@ pytest
 pyyaml
 requests
 ipykernel
+pandas
+pyarrow
+setuptools

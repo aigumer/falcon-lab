@@ -9,6 +9,7 @@ from pyspark.sql import functions as F
 
 from src.config import load_config
 from src.external.currency import FX_CACHE, fetch_fx_rates, load_fx_rates
+from src.mart.build import build_ml_mart
 from src.spark_session import get_spark
 from src.staging.load import load_day
 from src.warehouse.dimensions import build_dimensions
@@ -137,6 +138,44 @@ def print_fx_summary(fx_rates) -> None:
     )
 
 
+def print_mart_summary(date: str, mart_df) -> None:
+    row = mart_df.agg(
+        F.count("*").alias("rows"),
+        F.countDistinct("fid").alias("fids"),
+        F.sum(
+            F.when(F.col("amount_usd").isNull(), 1).otherwise(0)
+        ).alias("amount_null"),
+        F.sum(
+            F.when(F.col("device_type").isNull(), 1).otherwise(0)
+        ).alias("device_null"),
+        F.sum(
+            F.when(F.col("device_type") == "unknown", 1).otherwise(0)
+        ).alias("device_unknown"),
+        F.sum(F.when(F.col("is_click"), 1).otherwise(0)).alias("clicks"),
+        F.sum(
+            F.when(F.col("is_conversion"), 1).otherwise(0)
+        ).alias("conversions"),
+    ).first()
+
+    rows = row["rows"] or 0
+    amount_null = row["amount_null"] or 0
+    device_null = row["device_null"] or 0
+    device_unknown = row["device_unknown"] or 0
+    amount_rate = f"{amount_null / rows:.2%}" if rows else "n/a"
+    device_rate = f"{device_unknown / rows:.2%}" if rows else "n/a"
+
+    print(f"\nml mart summary for dt={date}")
+    print(f"  rows={rows} distinct_fid={row['fids']}")
+    print(
+        f"  amount_usd_null={amount_null} ({amount_rate}) "
+        f"device_type_null={device_null} "
+        f"device_type_unknown={device_unknown} ({device_rate})"
+    )
+    print(
+        f"  clicks={row['clicks']} conversions={row['conversions']}"
+    )
+
+
 def main() -> int:
     args = parse_args()
     config = load_config(args.config)
@@ -171,9 +210,13 @@ def main() -> int:
             spark, os.path.join(config["external_path"], FX_CACHE)
         )
         print_fx_summary(fx_rates)
-
-    if args.layer == "mart":
-        print("[main] layer 'mart' is not implemented yet")
+        mart_df = build_ml_mart(
+            spark,
+            date,
+            config["output_path"],
+            config["external_path"],
+        )
+        print_mart_summary(date, mart_df)
 
     spark.stop()
     return 0

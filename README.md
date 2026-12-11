@@ -5,6 +5,7 @@
 ```bash
 python main.py --date 2026-08-24 --layer staging
 python main.py --date 2026-08-24 --layer warehouse
+python main.py --date 2026-08-24 --layer mart
 python main.py --date 2026-08-24 --layer all
 python main.py --fetch-fx
 env -u SPARK_HOME pytest -q
@@ -22,7 +23,8 @@ external FX cache and exits; `mart` / `all` only read that cache.
   `dt` and written with Delta `MERGE` on the primary key.
 - External: FX cache at `{external_path}/fx_rates.parquet`, one row per
   `rate_date + currency`.
-- Mart: pending.
+- Mart: `ml_training_table` under `{output_path}/mart/ml_training_table`,
+  partitioned by `dt`, one row per `fid`.
 
 ## Staging tables, grain and key
 
@@ -79,6 +81,28 @@ Public-holiday calendars are not modeled separately.
 QAR, or SAR; those orders are left without a rate and logged, not fabricated.
 The cache is committed.
 
+## ML mart
+
+`ml_training_table` is a Delta table partitioned by `dt` with one row per
+`fid`/shown slot. Labels: `is_click` and `is_conversion` from
+`fact_impression`.
+
+Features: request context (`amount_usd`, `currency`, UA-derived `device_type`,
+`os`, `browser`), as-of dimension attributes (`placement_id`, `site_id`,
+`publisher_id`, `platform_id`, `banner_id`, `campaign_id`, `advertiser_id`),
+and `hour`, `day_of_week`, `is_weekend` from `impression_time`.
+
+`amount_usd = order_amount * rate_to_usd`; USD uses 1.0, non-USD uses the
+latest cached `rate_date <= request_date` for that currency. Missing amount,
+currency or rate stays NULL and is logged; most NULL rows have no order
+amount/currency, and FX-specific gaps are the unsupported currencies.
+Dimensions use `join_dim_as_of` with `fact_date = request_date`;
+banner/campaign/advertiser are the realized slot attributes.
+
+History features (publisher 7/28-day conversion rates) and the holiday flag
+are cut. A day-granular history join would leak, so it is omitted rather than
+approximated.
+
 ## Reconciliation
 
 Per day, impressions in staging = impressions in fact + rejected. Rejected
@@ -107,15 +131,16 @@ context, not rejected. Gap = 0 for all processed days. See
   backtests are approximate.
 - Dimensions use `replaceWhere`; facts use `MERGE` on `request_id` / `fid`.
   Fact merges only update when the source event is newer.
-- No UDFs; malformed data is logged rather than raised.
+- UA parsing uses vectorized `mapInPandas`.
 - Budget/perf trade-offs are documented in code where non-obvious.
 
 ## What is not finished
 
-- The mart, enrichment integration, and the full 63-day run.
+- Enrichment integration and the full 63-day run.
+- ML mart history features and the holiday flag.
 - FX for AED, BBD, GTQ, PEN, QAR and SAR (not published by Frankfurter).
 - Built so far: staging `08-24`..`08-28`, `09-26`, `09-27`; dimensions `08-24`,
-  `08-25`, `09-26`, `09-27`; facts `08-24`, `08-25`.
+  `08-25`, `09-26`, `09-27`; facts `08-24`, `08-25`; ML mart `08-24`, `08-25`.
 
 ## What I would change with 100× more data
 
