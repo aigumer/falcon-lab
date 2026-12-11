@@ -5,10 +5,13 @@ from __future__ import annotations
 import argparse
 import os
 
+from pyspark.sql import functions as F
+
 from src.config import load_config
 from src.spark_session import get_spark
 from src.staging.load import load_day
 from src.warehouse.dimensions import build_dimensions
+from src.warehouse.facts import FACT_IMPRESSION, FACT_REQUEST, build_facts
 
 
 def parse_args() -> argparse.Namespace:
@@ -58,6 +61,63 @@ def print_warehouse_summary(
         print(f"  {table_name}: {', '.join(parts)}")
 
 
+def print_fact_summary(date: str, results: dict) -> None:
+    print(f"\nfact summary for dt={date}")
+
+    request_df = results[FACT_REQUEST]
+    request_row = request_df.agg(
+        F.count("*").alias("rows"),
+        F.countDistinct("request_id").alias("keys"),
+        F.sum(
+            F.when(F.col("placement_snapshot_date").isNull(), 1).otherwise(0)
+        ).alias("no_dim"),
+    ).first()
+    print(
+        f"  {FACT_REQUEST}: rows={request_row['rows']} "
+        f"distinct_request_id={request_row['keys']} "
+        f"without_dim_placement={request_row['no_dim']}"
+    )
+
+    impression_df = results[FACT_IMPRESSION]
+    impression_row = impression_df.agg(
+        F.count("*").alias("rows"),
+        F.countDistinct("fid").alias("keys"),
+        F.sum(F.when(F.col("is_click"), 1).otherwise(0)).alias("clicks"),
+        F.sum(
+            F.when(F.col("is_conversion"), 1).otherwise(0)
+        ).alias("conversions"),
+        F.sum("revenue").alias("revenue"),
+        F.sum(
+            F.when(F.col("banner_snapshot_date").isNull(), 1).otherwise(0)
+        ).alias("no_dim"),
+        F.sum(
+            F.when(F.col("request_dt").isNull(), 1).otherwise(0)
+        ).alias("no_request"),
+        F.sum(
+            F.when(F.col("click_count") == 0, 1).otherwise(0)
+        ).alias("no_click"),
+        F.sum(
+            F.when(F.col("postback_count") == 0, 1).otherwise(0)
+        ).alias("no_postback"),
+        F.sum(F.when(~F.col("fid_valid"), 1).otherwise(0)).alias("invalid_fid"),
+    ).first()
+    print(
+        f"  {FACT_IMPRESSION}: rows={impression_row['rows']} "
+        f"distinct_fid={impression_row['keys']} "
+        f"clicks={impression_row['clicks']} "
+        f"conversions={impression_row['conversions']} "
+        f"revenue={impression_row['revenue']}"
+    )
+    print(
+        f"  {FACT_IMPRESSION} orphans: without_dim_banner="
+        f"{impression_row['no_dim']} without_fact_request="
+        f"{impression_row['no_request']} without_click="
+        f"{impression_row['no_click']} without_postback="
+        f"{impression_row['no_postback']} invalid_fid="
+        f"{impression_row['invalid_fid']}"
+    )
+
+
 def main() -> int:
     args = parse_args()
     config = load_config(args.config)
@@ -75,6 +135,8 @@ def main() -> int:
     if args.layer in ("warehouse", "all"):
         results = build_dimensions(spark, config, date)
         print_warehouse_summary(spark, config, date, results)
+        fact_results = build_facts(spark, config, date)
+        print_fact_summary(date, fact_results)
 
     if args.layer == "mart":
         print("[main] layer 'mart' is not implemented yet")
