@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import datetime
 
 from pyspark.sql import functions as F
 
@@ -32,6 +33,8 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Fetch missing FX rates into the external cache, then exit",
     )
+    parser.add_argument("--start-date", default=None, help="First processing date (YYYY-MM-DD)")
+    parser.add_argument("--end-date", default=None, help="Last processing date (YYYY-MM-DD)")
     return parser.parse_args()
 
 
@@ -180,7 +183,7 @@ def print_mart_summary(date: str, mart_df) -> None:
 def main() -> int:
     args = parse_args()
     config = load_config(args.config)
-    date = args.date or config["default_date"]
+    date = args.start_date or args.date or config["default_date"]
 
     spark = get_spark(config)
     print(f"started: date={date}, spark={spark.version}")
@@ -194,34 +197,59 @@ def main() -> int:
         spark.stop()
         return 0
 
-    if args.layer in ("staging", "all"):
-        day_path = os.path.join(config["input_path"], f"dt={date}")
-        staging_base = os.path.join(config["output_path"], "staging")
-        summary = load_day(spark, day_path, staging_base, date)
-        print_staging_summary(date, summary)
+    # Parse the date range
+    date_ranges = []
+    if args.end_date:
+        start_date = datetime.datetime.strptime(date, "%Y-%m-%d")
+        end_date = datetime.datetime.strptime(args.end_date, "%Y-%m-%d")
+        delta = end_date - start_date
+        date_ranges = [
+            (start_date + datetime.timedelta(days=i)).strftime("%Y-%m-%d")
+            for i in range(delta.days + 1)
+        ]
+    else:
+        date_ranges = [date]
 
-    if args.layer in ("warehouse", "all"):
-        results = build_dimensions(spark, config, date)
-        print_warehouse_summary(spark, config, date, results)
-        fact_results = build_facts(spark, config, date)
-        print_fact_summary(date, fact_results)
+    processed_dates = []
+    for date in date_ranges:
+        if args.layer in ("staging", "all"):
+            day_path = os.path.join(config["input_path"], f"dt={date}")
+            staging_base = os.path.join(config["output_path"], "staging")
+            summary = load_day(spark, day_path, staging_base, date)
+            print_staging_summary(date, summary)
+            if args.layer == "all" and not any(
+                info["rows"] for info in summary.values()
+            ):
+                print(
+                    f"[pipeline] no source rows for dt={date}; "
+                    "skipping downstream layers"
+                )
+                continue
+        if args.layer == "all":
+            processed_dates.append(date)
 
-    if args.layer in ("mart", "all"):
-        fx_rates = load_fx_rates(
-            spark, os.path.join(config["external_path"], FX_CACHE)
-        )
-        print_fx_summary(fx_rates)
-        mart_df = build_ml_mart(
-            spark,
-            date,
-            config["output_path"],
-            config["external_path"],
-        )
-        print_mart_summary(date, mart_df)
+        if args.layer in ("warehouse", "all"):
+            results = build_dimensions(spark, config, date)
+            print_warehouse_summary(spark, config, date, results)
+            fact_results = build_facts(spark, config, date)
+            print_fact_summary(date, fact_results)
+
+        if args.layer in ("mart", "all"):
+            fx_rates = load_fx_rates(
+                spark, os.path.join(config["external_path"], FX_CACHE)
+            )
+            print_fx_summary(fx_rates)
+            mart_df = build_ml_mart(
+                spark,
+                date,
+                config["output_path"],
+                config["external_path"],
+            )
+            print_mart_summary(date, mart_df)
 
     if args.layer == "all":
         report_path = os.path.join(config["output_path"], "quality", "quality_report.csv")
-        build_quality_report(spark, config["output_path"], [date], report_path)
+        build_quality_report(spark, config["output_path"], processed_dates, report_path)
 
     spark.stop()
     return 0
