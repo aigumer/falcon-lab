@@ -113,6 +113,8 @@ completeness. The reconciliation report is at
 - Complete FX coverage for currencies unsupported by Frankfurter; evaluate a
   second provider or retain auditable missing-rate states.
 - Source data for `2026-10-03` or create syntetics;.
+- Full reconciliation across all 62 processed dates is not yet finished; the
+  current `output/quality/reconciliation.csv` contains only a few sampled dates.
 
 ## What to change with 100× more data
 
