@@ -10,6 +10,7 @@ from pyspark.sql import functions as F
 from src.config import load_config
 from src.external.currency import FX_CACHE, fetch_fx_rates, load_fx_rates
 from src.mart.build import build_ml_mart
+from src.quality.report import build_quality_report
 from src.spark_session import get_spark
 from src.staging.load import load_day
 from src.warehouse.dimensions import build_dimensions
@@ -217,6 +218,10 @@ def main() -> int:
             config["external_path"],
         )
         print_mart_summary(date, mart_df)
+
+    if args.layer == "all":
+        report_path = os.path.join(config["output_path"], "quality", "quality_report.csv")
+        build_quality_report(spark, config["output_path"], [date], report_path)
 
     spark.stop()
     return 0
