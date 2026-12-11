@@ -1,9 +1,4 @@
 """Staging load: faithful, partitioned Delta copies of every input table.
-
-No cleaning, deduplication, filtering, joining or data-column transformation
-happens here. The only added columns are ``dt``, ``_source_file`` and
-``_ingest_ts``. Each table is written to its own Delta table and every run is
-idempotent through ``replaceWhere`` on the ``dt`` partition.
 """
 
 from __future__ import annotations
@@ -71,6 +66,7 @@ def _read(spark: SparkSession, file_path: str, schema: StructType, fmt: str) -> 
 
 
 def _with_tracing(df: DataFrame, dt: str, source_file) -> DataFrame:
+    """Add tracing columns to a DataFrame: dt, _source_file, _ingest_ts."""
     return (
         df.withColumn("dt", F.lit(dt))
         .withColumn("_source_file", source_file)
