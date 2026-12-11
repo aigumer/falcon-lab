@@ -8,6 +8,7 @@ import os
 from pyspark.sql import functions as F
 
 from src.config import load_config
+from src.external.currency import FX_CACHE, fetch_fx_rates, load_fx_rates
 from src.spark_session import get_spark
 from src.staging.load import load_day
 from src.warehouse.dimensions import build_dimensions
@@ -23,6 +24,11 @@ def parse_args() -> argparse.Namespace:
         choices=["staging", "warehouse", "mart", "all"],
         default="staging",
         help="Layer to build (default: staging)",
+    )
+    parser.add_argument(
+        "--fetch-fx",
+        action="store_true",
+        help="Fetch missing FX rates into the external cache, then exit",
     )
     return parser.parse_args()
 
@@ -118,6 +124,19 @@ def print_fact_summary(date: str, results: dict) -> None:
     )
 
 
+def print_fx_summary(fx_rates) -> None:
+    row = fx_rates.agg(
+        F.count("*").alias("rows"),
+        F.countDistinct("currency").alias("currencies"),
+        F.min("rate_date").alias("min_date"),
+        F.max("rate_date").alias("max_date"),
+    ).first()
+    print(
+        f"\nfx cache: rows={row['rows']} currencies={row['currencies']} "
+        f"rate_dates={row['min_date']}..{row['max_date']}"
+    )
+
+
 def main() -> int:
     args = parse_args()
     config = load_config(args.config)
@@ -125,6 +144,15 @@ def main() -> int:
 
     spark = get_spark(config)
     print(f"started: date={date}, spark={spark.version}")
+
+    if args.fetch_fx:
+        fetch_fx_rates(
+            spark,
+            os.path.join(config["output_path"], "staging", "orders"),
+            os.path.join(config["external_path"], FX_CACHE),
+        )
+        spark.stop()
+        return 0
 
     if args.layer in ("staging", "all"):
         day_path = os.path.join(config["input_path"], f"dt={date}")
@@ -137,6 +165,12 @@ def main() -> int:
         print_warehouse_summary(spark, config, date, results)
         fact_results = build_facts(spark, config, date)
         print_fact_summary(date, fact_results)
+
+    if args.layer in ("mart", "all"):
+        fx_rates = load_fx_rates(
+            spark, os.path.join(config["external_path"], FX_CACHE)
+        )
+        print_fx_summary(fx_rates)
 
     if args.layer == "mart":
         print("[main] layer 'mart' is not implemented yet")

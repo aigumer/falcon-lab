@@ -6,10 +6,12 @@
 python main.py --date 2026-08-24 --layer staging
 python main.py --date 2026-08-24 --layer warehouse
 python main.py --date 2026-08-24 --layer all
+python main.py --fetch-fx
 env -u SPARK_HOME pytest -q
 ```
 
-`warehouse` / `all` builds dimensions, then facts.
+`warehouse` / `all` builds dimensions, then facts. `--fetch-fx` updates the
+external FX cache and exits; `mart` / `all` only read that cache.
 
 ## Architecture
 
@@ -18,6 +20,8 @@ env -u SPARK_HOME pytest -q
 - Warehouse: dimensions under `{output_path}/warehouse/dim_*` partitioned by
   `snapshot_date`; facts under `{output_path}/warehouse/fact_*` partitioned by
   `dt` and written with Delta `MERGE` on the primary key.
+- External: FX cache at `{external_path}/fx_rates.parquet`, one row per
+  `rate_date + currency`.
 - Mart: pending.
 
 ## Staging tables, grain and key
@@ -62,6 +66,19 @@ Mappings in code: `DIM_GRAIN_KEYS`, `FACT_GRAIN_KEYS`.
   Clicks/postbacks are aggregated to one row per fid across loaded staging days;
   revenue is summed and the flags are booleans.
 
+## External data
+
+FX rates are fetched once per distinct non-USD order date (`orders.dt`) from
+Frankfurter (ECB reference rates) with `?from=USD`. The cache stores
+`rate_to_usd = 1 / quoted_rate` and the API's actual `rate_date`; weekends map
+to the prior business day. `mart` / `all` load the cache and never call the API.
+Public-holiday calendars are not modeled separately.
+
+`--fetch-fx` skips dates already covered by the cache or
+`output/logs/fx_fetch.log`. Frankfurter does not publish AED, BBD, GTQ, PEN,
+QAR, or SAR; those orders are left without a rate and logged, not fabricated.
+The cache is committed.
+
 ## Reconciliation
 
 Per day, impressions in staging = impressions in fact + rejected. Rejected
@@ -96,6 +113,7 @@ context, not rejected. Gap = 0 for all processed days. See
 ## What is not finished
 
 - The mart, enrichment integration, and the full 63-day run.
+- FX for AED, BBD, GTQ, PEN, QAR and SAR (not published by Frankfurter).
 - Built so far: staging `08-24`..`08-28`, `09-26`, `09-27`; dimensions `08-24`,
   `08-25`, `09-26`, `09-27`; facts `08-24`, `08-25`.
 

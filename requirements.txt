@@ -5,3 +5,4 @@ holidays
 pytest
 pyyaml
 requests
+ipykernel
