@@ -57,13 +57,18 @@ Mappings in code: `DIM_GRAIN_KEYS`, `FACT_GRAIN_KEYS`.
 
 - `join_dim_as_of` picks the latest snapshot with `snapshot_date <= fact_date`;
   all fact/dimension joins are LEFT JOINs and keep NULLs.
-- `fid` is base64url of `request_id:position`. The decoder is in
-  `src/utils/fid.py` (Python reference plus an equivalent native Spark
-  expression; no UDF). Invalid input becomes NULL and is logged.
+- `fid` is base64url of `request_id:position`.
 - Impressions are deduplicated to the latest `created_at` per fid.
   Clicks/postbacks are aggregated to one row per fid across loaded staging days;
   revenue is summed and the flags are booleans.
-- Fact `dt` is the staging folder date, not `to_date(created_at)`.
+
+## Reconciliation
+
+Per day, impressions in staging = impressions in fact + rejected. Rejected
+impressions are duplicate rows removed by fid dedup plus the few fids moved to a
+later day by the global latest-render rule; invalid fids are kept with NULL
+context, not rejected. Gap = 0 for all processed days. See
+`output/quality/reconciliation.csv`.
 
 ## Problems found in the data
 
