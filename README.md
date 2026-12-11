@@ -8,11 +8,36 @@ python main.py --date 2026-08-24 --layer warehouse
 python main.py --date 2026-08-24 --layer mart
 python main.py --date 2026-08-24 --layer all
 python main.py --fetch-fx
+python main.py --layer all --start-date 2026-08-24 --end-date 2026-10-25
 env -u SPARK_HOME pytest -q
 ```
 
-`warehouse` / `all` builds dimensions, then facts. `--fetch-fx` updates the
-external FX cache and exits; `mart` / `all` only read that cache.
+`warehouse` and `all` build dimensions before facts. `mart` and `all` read the
+external FX cache and do not fetch rates. `--fetch-fx` updates the cache and
+exits. For a date range, `all` processes calendar dates sequentially and skips
+a downstream build when a source day contains no staging rows.
+
+## Full-run status
+
+The available dataset covers 62 source folders from `2026-08-24` through
+`2026-10-25`. The 63-day inclusive calendar has one missing folder:
+`dataset/dt=2026-10-03` The quality report contains 62 processed dates.
+
+All staging tables, both dimensions, both facts, and the ML mart contain 62
+distinct partition dates. `output/logs/row_counts.csv` is the complete table
+inventory. Key totals are:
+
+| Table | Rows | Distinct partitions |
+| --- | ---: | ---: |
+| staging/requests | 1,939,685 | 62 |
+| staging/impressions | 2,552,611 | 62 |
+| staging/clicks | 240,103 | 62 |
+| staging/orders | 992,663 | 62 |
+| dim_placement | 107,387 | 62 |
+| dim_banner | 71,587 | 62 |
+| fact_request | 1,939,665 | 62 |
+| fact_impression | 2,123,218 | 62 |
+| ml_training_table | 2,124,098 | 62 |
 
 ## Architecture
 
@@ -26,126 +51,95 @@ external FX cache and exits; `mart` / `all` only read that cache.
 - Mart: `ml_training_table` under `{output_path}/mart/ml_training_table`,
   partitioned by `dt`, one row per `fid`.
 
-## Staging tables, grain and key
+## Staging tables
 
-| Table | Grain | Key |
-| --- | --- | --- |
-| requests | one ad request / order page view | request_id |
-| impressions | one banner render in one slot (re-renders allowed) | impression_id |
-| clicks | one click on a slot | click_id |
-| postbacks | one advertiser-reported conversion | postback_id |
-| orders | one order on a publisher site | order_id + site_id |
-| placement | one placement row per id in the daily snapshot | id + dt |
-| site | one site row per id in the daily snapshot | id + dt |
-| publisher | one publisher row per id in the daily snapshot | id + dt |
-| platform | one platform row per id in the daily snapshot | id + dt |
-| category | one category row per id in the daily snapshot | id + dt |
-| banner | one banner row per id in the daily snapshot | id + dt |
-| campaign | one campaign row per id in the daily snapshot | id + dt |
-| advertiser | one advertiser row per id in the daily snapshot | id + dt |
-| site_enrichment | one enrichment row per id in the daily snapshot | id + dt |
-| campaign_enrichment | one enrichment row per id in the daily snapshot | id + dt |
+Staging has 15 Delta tables. Request, impression, click, postback, and order
+events use their domain keys; dimension and enrichment snapshots use `id + dt`.
+Mappings and grains are documented in `TABLE_GRAIN_KEYS`.
 
-Mappings in code: `TABLE_GRAIN_KEYS`.
+## Warehouse tables
 
-## Warehouse tables, grain and key
-
-| Table | Grain | Key |
-| --- | --- | --- |
-| dim_placement | one placement row per id per snapshot | id + snapshot_date |
-| dim_banner | one banner row per id per snapshot | id + snapshot_date |
-| fact_request | one row per request_id | request_id |
-| fact_impression | one row per fid (latest `created_at`) | fid |
-
-Mappings in code: `DIM_GRAIN_KEYS`, `FACT_GRAIN_KEYS`.
-
-### As-of and outcomes
-
-- `join_dim_as_of` picks the latest snapshot with `snapshot_date <= fact_date`;
-  all fact/dimension joins are LEFT JOINs and keep NULLs.
-- `fid` is base64url of `request_id:position`.
-- Impressions are deduplicated to the latest `created_at` per fid.
-  Clicks/postbacks are aggregated to one row per fid across loaded staging days;
-  revenue is summed and the flags are booleans.
+The warehouse has `dim_placement`, `dim_banner`, `fact_request`, and
+`fact_impression`, keyed respectively by placement/banner id plus snapshot date,
+`request_id`, and `fid`. Mappings are in `DIM_GRAIN_KEYS` and `FACT_GRAIN_KEYS`.
+`join_dim_as_of` selects
+the latest snapshot with `snapshot_date <= fact_date`; dimension joins are
+left joins, preserving facts whose dimensions are unavailable. `fid` is
+base64url encoding of `request_id:position`. Impressions are deduplicated to
+the latest `created_at` and then `impression_id`; clicks and postbacks are
+aggregated per fid. Repeated impression renders are therefore rejected rather
+than multiplied in the fact table.
 
 ## External data
 
-FX rates are fetched once per distinct non-USD order date (`orders.dt`) from
-Frankfurter (ECB reference rates) with `?from=USD`. The cache stores
-`rate_to_usd = 1 / quoted_rate` and the API's actual `rate_date`; weekends map
-to the prior business day. `mart` / `all` load the cache and never call the API.
-Public-holiday calendars are not modeled separately.
-
-`--fetch-fx` skips dates already covered by the cache or
-`output/logs/fx_fetch.log`. Frankfurter does not publish AED, BBD, GTQ, PEN,
-QAR, or SAR; those orders are left without a rate and logged, not fabricated.
-The cache is committed.
+FX rates are fetched for distinct non-USD order dates from Frankfurter. The
+cache stores `rate_to_usd = 1 / quoted_rate` and the API actual `rate_date`;
+weekends use the prior business day. Mart builds load the cache and never call
+the API. Frankfurter does not publish AED, BBD, GTQ, PEN, QAR, or SAR, so those
+orders retain a NULL rate and are logged rather than fabricated.
 
 ## ML mart
 
-`ml_training_table` is a Delta table partitioned by `dt` with one row per
-`fid`/shown slot. Labels: `is_click` and `is_conversion` from
-`fact_impression`.
+The `ml_training_table` is partitioned by `dt` and has one row per fid. Features
+include request context, UA-derived device properties, as-of placement and
+banner dimensions, and impression time fields. Labels are copied from
+`fact_impression`. Missing amount or currency stays NULL, while missing device
+attributes use `unknown` where identifiable. The publisher 7/28-day conversion
+features and holiday flag are intentionally omitted because the day-granular
+history join could leak labels or require unsupported calendar assumptions.
 
-Features: request context (`amount_usd`, `currency`, UA-derived `device_type`,
-`os`, `browser`), as-of dimension attributes (`placement_id`, `site_id`,
-`publisher_id`, `platform_id`, `banner_id`, `campaign_id`, `advertiser_id`),
-and `hour`, `day_of_week`, `is_weekend` from `impression_time`.
+## Reconciliation and quality
 
-`amount_usd = order_amount * rate_to_usd`; USD uses 1.0, non-USD uses the
-latest cached `rate_date <= request_date` for that currency. Missing amount,
-currency or rate stays NULL and is logged; most NULL rows have no order
-amount/currency, and FX-specific gaps are the unsupported currencies.
-Dimensions use `join_dim_as_of` with `fact_date = request_date`;
-banner/campaign/advertiser are the realized slot attributes.
-
-History features (publisher 7/28-day conversion rates) and the holiday flag
-are cut. A day-granular history join would leak, so it is omitted rather than
-approximated.
-
-## Reconciliation
-
-Per day, impressions in staging = impressions in fact + rejected. Rejected
-impressions are duplicate rows removed by fid dedup plus the few fids moved to a
-later day by the global latest-render rule; invalid fids are kept with NULL
-context, not rejected. Gap = 0 for all processed days. See
+The reconciliation equation is staging impressions = fact impressions +
+rejected impressions. Rejected rows include duplicate fid renders and a few
+fids moved to a later day by the global latest-render rule. Invalid fids remain
+with NULL context rather than being rejected. The quality report,
+`output/quality/quality_report.csv`, contains 682 checks across 62 dates.
+It covers staging counts, duplicate and null keys, orphan facts, and mart
+completeness. The reconciliation report is at
 `output/quality/reconciliation.csv`.
 
-## Problems found in the data
-
-- Event folders span 04:00 UTC to 03:59 UTC the next day. A few fids re-render
-  across that boundary; the global fid grain keeps the later one, so per-day
-  impression counts can be slightly below the day-local distinct count.
-- `placement` has a duplicate id from `2026-09-12` onward. Dimensions keep one
-  row per id and log the collision.
-- `updated_at` can be later than the folder date; it is never used for as-of
-  selection.
-- Impressions, clicks and postbacks can have several rows per fid. They are
-  deduplicated or aggregated before joining.
-- `requests.data` mixes `orderid` / `orderId` / `orderID`; the raw JSON is kept
-  and the id is coalesced.
-
-## Decisions
-
-- `snapshot_date = dt`; `updated_at` is metadata only, so historical attribute
-  backtests are approximate.
-- Dimensions use `replaceWhere`; facts use `MERGE` on `request_id` / `fid`.
-  Fact merges only update when the source event is newer.
-- UA parsing uses vectorized `mapInPandas`.
-- Budget/perf trade-offs are documented in code where non-obvious.
 
 ## What is not finished
 
-- Enrichment integration and the full 63-day run.
-- ML mart history features and the holiday flag.
-- FX for AED, BBD, GTQ, PEN, QAR and SAR (not published by Frankfurter).
-- Built so far: staging `08-24`..`08-28`, `09-26`, `09-27`; dimensions `08-24`,
-  `08-25`, `09-26`, `09-27`; facts `08-24`, `08-25`; ML mart `08-24`, `08-25`.
+- A production-grade orchestrator and scheduling layer (Airflow or Dagster) for
+  retries, backfills.
+- Incremental ingestion and merge checkpoints for source files; the current
+  reruns replace or merge every loaded partition.
+- Data-quality promotion gates and alerting (Great Expectations/Grafana) instead of report-only checks..
+- Leakage-safe publisher 7/28-day features and a holiday calendar. These remain
+  deferred because a day-granular join could leak labels or require unsupported
+  assumptions.
+- Complete FX coverage for currencies unsupported by Frankfurter; evaluate a
+  second provider or retain auditable missing-rate states.
+- Source data for `2026-10-03` or create syntetics;.
 
-## What I would change with 100× more data
+## What to change with 100× more data
 
-TODO: scaling, partitioning and orchestration notes.
+- Store raw and curated zones in object storage (S3 or an S3-compatible service)
+  behind Delta, with separate staging, quarantine, and serving prefixes.
+- Write one immutable daily micro-batch at a time, use Delta transaction metadata
+  for idempotent checkpoints, and maintain a processed-date table to resume
+  after failures. 
+- Scale Spark through EMR-like managed cluster with autoscaling.
+  Separate short interactive sessions from long batch jobs and pin JVM/package
+  versions; for 100× volume, measure shuffle and spill before increasing cores.
+- Deploy scheduled backfills in Airflow or Dagster. Gate warehouse and mart
+  promotion on reconciliation, null-key, orphan, freshness, and row-count checks;.
+- Use DuckDB or a SQL reporting service for small BI extracts, while keeping
+  Spark for distributed transforms and Redshift/BigQuery only if
+  serving latency or multi-tenant query volume justifies them.
 
-## Demo
+## Summary helper
 
-notebooks/demo.ipynb (executed) — shows staging, dims, facts, reconciliation, mart, tests, idempotency.
+Summary helper is retained as `notebooks/summary.ipynb`. Run all cells in the
+notebook; the count inventory cell writes `output/logs/row_counts.csv`.
+
+Related artifacts:
+
+- `notebooks/demo.ipynb`: staging, dimensions, facts, reconciliation, mart, tests,
+  and idempotency walkthrough.
+- `output/logs/row_counts.csv`: per-table row and partition-date inventory.
+- `output/quality/quality_report.csv`: 62-date quality report.
+- `output/quality/reconciliation.csv`: reconciliation evidence.
+- `output/logs/run_full.log`: full-run and rerun log.
