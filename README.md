@@ -145,3 +145,7 @@ context, not rejected. Gap = 0 for all processed days. See
 ## What I would change with 100× more data
 
 TODO: scaling, partitioning and orchestration notes.
+
+## Demo
+
+notebooks/demo.ipynb (executed) — shows staging, dims, facts, reconciliation, mart, tests, idempotency.
