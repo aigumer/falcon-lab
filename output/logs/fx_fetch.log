@@ -1,0 +1,8 @@
+{"currencies": ["AUD", "CAD", "CHF", "CZK", "DKK", "EUR", "GBP", "HKD", "ILS", "MXN", "PHP", "SEK", "SGD"], "rate_date": "2026-08-24", "requested_date": "2026-08-24", "status": "ok", "unsupported": ["AED", "GTQ", "QAR", "SAR"]}
+{"currencies": ["AUD", "CAD", "CHF", "DKK", "EUR", "GBP", "ILS", "INR", "KRW", "MXN", "MYR", "NOK", "NZD", "PHP", "RON", "SEK", "SGD", "ZAR"], "rate_date": "2026-08-25", "requested_date": "2026-08-25", "status": "ok", "unsupported": ["AED", "SAR"]}
+{"currencies": ["AUD", "CAD", "CHF", "CZK", "DKK", "EUR", "GBP", "ILS", "NOK", "NZD", "SEK", "SGD", "ZAR"], "rate_date": "2026-08-26", "requested_date": "2026-08-26", "status": "ok", "unsupported": ["SAR"]}
+{"currencies": ["AUD", "CAD", "CHF", "DKK", "EUR", "GBP", "HKD", "IDR", "ILS", "JPY", "NOK", "NZD", "PLN", "ZAR"], "rate_date": "2026-08-27", "requested_date": "2026-08-27", "status": "ok", "unsupported": []}
+{"currencies": ["AUD", "CAD", "CHF", "CZK", "DKK", "EUR", "GBP", "HUF", "ILS", "JPY", "NZD", "PLN", "RON", "SEK", "SGD"], "rate_date": "2026-08-28", "requested_date": "2026-08-28", "status": "ok", "unsupported": ["AED", "PEN", "QAR", "SAR"]}
+{"currencies": ["AUD", "CAD", "CHF", "DKK", "EUR", "GBP", "ILS", "NOK", "NZD", "PLN"], "rate_date": "2026-09-25", "requested_date": "2026-09-26", "status": "ok", "unsupported": []}
+{"currencies": ["AUD", "CAD", "EUR", "GBP", "ILS", "INR", "JPY", "NZD", "SEK", "SGD"], "rate_date": "2026-09-25", "requested_date": "2026-09-27", "status": "ok", "unsupported": []}
+{"currencies": ["AUD", "CAD", "CHF", "CNY", "DKK", "EUR", "GBP", "HKD", "ILS", "JPY", "NZD", "RON", "SGD"], "rate_date": "2026-10-23", "requested_date": "2026-10-25", "status": "ok", "unsupported": ["AED", "BBD"]}

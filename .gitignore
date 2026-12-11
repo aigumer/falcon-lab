@@ -12,6 +12,8 @@ dataset/
 
 # Build output
 output/*
+!output/logs/
+!output/quality/
 !output/.gitkeep
 
 # Spark local artifacts

@@ -1,0 +1,683 @@
+dt,table,check_name,failed_count,example,action_taken
+2026-08-24,impressions,staging_row_count,0,22637 rows,loaded as-is
+2026-08-24,requests,staging_row_count,0,16696 rows,loaded as-is
+2026-08-24,clicks,staging_row_count,0,1062 rows,loaded as-is
+2026-08-24,postbacks,staging_row_count,0,54 rows,loaded as-is
+2026-08-24,orders,staging_row_count,0,9948 rows,loaded as-is
+2026-08-24,impressions,duplicate_fid_before_dedup,3661,YzU3OGI3NTUxNDBlZDBiNzox,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-08-24,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-08-24,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-08-24,fact_request,orphan_facts,4,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-08-24,fact_impression,orphan_facts,594,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-08-24,ml_training_table,mart_completeness,6903,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-08-25,impressions,staging_row_count,0,25372 rows,loaded as-is
+2026-08-25,requests,staging_row_count,0,21861 rows,loaded as-is
+2026-08-25,clicks,staging_row_count,0,1060 rows,loaded as-is
+2026-08-25,postbacks,staging_row_count,0,62 rows,loaded as-is
+2026-08-25,orders,staging_row_count,0,11324 rows,loaded as-is
+2026-08-25,impressions,duplicate_fid_before_dedup,3244,MGJhMDFiODAzYTljNDM4MTow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-08-25,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-08-25,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-08-25,fact_request,orphan_facts,6,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-08-25,fact_impression,orphan_facts,432,193abacf3637c80f,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-08-25,ml_training_table,mart_completeness,8987,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-08-26,impressions,staging_row_count,0,25536 rows,loaded as-is
+2026-08-26,requests,staging_row_count,0,20794 rows,loaded as-is
+2026-08-26,clicks,staging_row_count,0,1103 rows,loaded as-is
+2026-08-26,postbacks,staging_row_count,0,78 rows,loaded as-is
+2026-08-26,orders,staging_row_count,0,10958 rows,loaded as-is
+2026-08-26,impressions,duplicate_fid_before_dedup,2977,M2QzYmExMGVlOTA0MTU3ZDow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-08-26,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-08-26,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-08-26,fact_request,orphan_facts,5,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-08-26,fact_impression,orphan_facts,495,1a32a257f3f976c5,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-08-26,ml_training_table,mart_completeness,8172,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-08-27,impressions,staging_row_count,0,25453 rows,loaded as-is
+2026-08-27,requests,staging_row_count,0,21014 rows,loaded as-is
+2026-08-27,clicks,staging_row_count,0,1113 rows,loaded as-is
+2026-08-27,postbacks,staging_row_count,0,62 rows,loaded as-is
+2026-08-27,orders,staging_row_count,0,11138 rows,loaded as-is
+2026-08-27,impressions,duplicate_fid_before_dedup,3049,YmZmNTFlZmJkOGRjMGI1Zjow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-08-27,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-08-27,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-08-27,fact_request,orphan_facts,4,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-08-27,fact_impression,orphan_facts,708,193abacf3637c80f,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-08-27,ml_training_table,mart_completeness,8373,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-08-28,impressions,staging_row_count,0,33994 rows,loaded as-is
+2026-08-28,requests,staging_row_count,0,23307 rows,loaded as-is
+2026-08-28,clicks,staging_row_count,0,1428 rows,loaded as-is
+2026-08-28,postbacks,staging_row_count,0,78 rows,loaded as-is
+2026-08-28,orders,staging_row_count,0,12220 rows,loaded as-is
+2026-08-28,impressions,duplicate_fid_before_dedup,7009,MDEzNmNjODAwYTUxNWY0Zjox,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-08-28,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-08-28,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-08-28,fact_request,orphan_facts,6,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-08-28,fact_impression,orphan_facts,935,1a32a257f3f976c5,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-08-28,ml_training_table,mart_completeness,10053,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-08-29,impressions,staging_row_count,0,35399 rows,loaded as-is
+2026-08-29,requests,staging_row_count,0,21794 rows,loaded as-is
+2026-08-29,clicks,staging_row_count,0,1405 rows,loaded as-is
+2026-08-29,postbacks,staging_row_count,0,69 rows,loaded as-is
+2026-08-29,orders,staging_row_count,0,11383 rows,loaded as-is
+2026-08-29,impressions,duplicate_fid_before_dedup,9977,ZjIyYzY5MjY3OTVjNzZiMzox,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-08-29,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-08-29,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-08-29,fact_request,orphan_facts,3,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-08-29,fact_impression,orphan_facts,795,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-08-29,ml_training_table,mart_completeness,10501,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-08-30,impressions,staging_row_count,0,33797 rows,loaded as-is
+2026-08-30,requests,staging_row_count,0,21432 rows,loaded as-is
+2026-08-30,clicks,staging_row_count,0,1274 rows,loaded as-is
+2026-08-30,postbacks,staging_row_count,0,73 rows,loaded as-is
+2026-08-30,orders,staging_row_count,0,11584 rows,loaded as-is
+2026-08-30,impressions,duplicate_fid_before_dedup,9287,NjBiMDQ0MzU4MWNlMmY4ZDox,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-08-30,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-08-30,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-08-30,fact_request,orphan_facts,9,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-08-30,fact_impression,orphan_facts,613,193abacf3637c80f,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-08-30,ml_training_table,mart_completeness,10489,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-08-31,impressions,staging_row_count,0,30716 rows,loaded as-is
+2026-08-31,requests,staging_row_count,0,22399 rows,loaded as-is
+2026-08-31,clicks,staging_row_count,0,1358 rows,loaded as-is
+2026-08-31,postbacks,staging_row_count,0,78 rows,loaded as-is
+2026-08-31,orders,staging_row_count,0,10698 rows,loaded as-is
+2026-08-31,impressions,duplicate_fid_before_dedup,4348,NDFlY2IyODBkY2Y1ZmRmYjox,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-08-31,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-08-31,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-08-31,fact_request,orphan_facts,7,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-08-31,fact_impression,orphan_facts,661,1a32a257f3f976c5,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-08-31,ml_training_table,mart_completeness,11160,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-01,impressions,staging_row_count,0,28614 rows,loaded as-is
+2026-09-01,requests,staging_row_count,0,24624 rows,loaded as-is
+2026-09-01,clicks,staging_row_count,0,1412 rows,loaded as-is
+2026-09-01,postbacks,staging_row_count,0,80 rows,loaded as-is
+2026-09-01,orders,staging_row_count,0,10921 rows,loaded as-is
+2026-09-01,impressions,duplicate_fid_before_dedup,421,NTUyYjQ0OTU2ZTdjZGNhZjow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-01,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-01,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-01,fact_request,orphan_facts,4,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-01,fact_impression,orphan_facts,495,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-01,ml_training_table,mart_completeness,11954,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-02,impressions,staging_row_count,0,37425 rows,loaded as-is
+2026-09-02,requests,staging_row_count,0,23660 rows,loaded as-is
+2026-09-02,clicks,staging_row_count,0,1424 rows,loaded as-is
+2026-09-02,postbacks,staging_row_count,0,69 rows,loaded as-is
+2026-09-02,orders,staging_row_count,0,10795 rows,loaded as-is
+2026-09-02,impressions,duplicate_fid_before_dedup,9384,MTNmOTI4NWE4ZDk1ZDEwNTox,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-02,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-02,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-02,fact_request,orphan_facts,9,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-02,fact_impression,orphan_facts,576,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-02,ml_training_table,mart_completeness,12196,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-03,impressions,staging_row_count,0,32825 rows,loaded as-is
+2026-09-03,requests,staging_row_count,0,24188 rows,loaded as-is
+2026-09-03,clicks,staging_row_count,0,1512 rows,loaded as-is
+2026-09-03,postbacks,staging_row_count,0,73 rows,loaded as-is
+2026-09-03,orders,staging_row_count,0,11177 rows,loaded as-is
+2026-09-03,impressions,duplicate_fid_before_dedup,6536,Nzk0Y2U5OTk2MzQ5OWY2Yjow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-03,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-03,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-03,fact_request,orphan_facts,3,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-03,fact_impression,orphan_facts,662,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-03,ml_training_table,mart_completeness,11601,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-04,impressions,staging_row_count,0,31898 rows,loaded as-is
+2026-09-04,requests,staging_row_count,0,22198 rows,loaded as-is
+2026-09-04,clicks,staging_row_count,0,1546 rows,loaded as-is
+2026-09-04,postbacks,staging_row_count,0,84 rows,loaded as-is
+2026-09-04,orders,staging_row_count,0,10857 rows,loaded as-is
+2026-09-04,impressions,duplicate_fid_before_dedup,7410,NGZlMzY1YWI5ZmM5ODcwMzow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-04,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-04,requests,null_keys,10,request_id IS NULL,rejected; one row per non-null request_id
+2026-09-04,fact_request,orphan_facts,10,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-04,fact_impression,orphan_facts,749,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-04,ml_training_table,mart_completeness,9598,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-05,impressions,staging_row_count,0,28535 rows,loaded as-is
+2026-09-05,requests,staging_row_count,0,22088 rows,loaded as-is
+2026-09-05,clicks,staging_row_count,0,1327 rows,loaded as-is
+2026-09-05,postbacks,staging_row_count,0,84 rows,loaded as-is
+2026-09-05,orders,staging_row_count,0,11243 rows,loaded as-is
+2026-09-05,impressions,duplicate_fid_before_dedup,4790,NDc0YmFiN2ZiN2E2MDljNjoy,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-05,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-05,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-05,fact_request,orphan_facts,10,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-05,fact_impression,orphan_facts,603,193abacf3637c80f,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-05,ml_training_table,mart_completeness,8681,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-06,impressions,staging_row_count,0,28710 rows,loaded as-is
+2026-09-06,requests,staging_row_count,0,22490 rows,loaded as-is
+2026-09-06,clicks,staging_row_count,0,1349 rows,loaded as-is
+2026-09-06,postbacks,staging_row_count,0,80 rows,loaded as-is
+2026-09-06,orders,staging_row_count,0,11747 rows,loaded as-is
+2026-09-06,impressions,duplicate_fid_before_dedup,4672,YzAxNGZjOGM2NzlkNTQ2ZTow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-06,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-06,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-06,fact_request,orphan_facts,5,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-06,fact_impression,orphan_facts,587,193abacf3637c80f,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-06,ml_training_table,mart_completeness,9007,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-07,impressions,staging_row_count,0,28307 rows,loaded as-is
+2026-09-07,requests,staging_row_count,0,21568 rows,loaded as-is
+2026-09-07,clicks,staging_row_count,0,1437 rows,loaded as-is
+2026-09-07,postbacks,staging_row_count,0,75 rows,loaded as-is
+2026-09-07,orders,staging_row_count,0,11680 rows,loaded as-is
+2026-09-07,impressions,duplicate_fid_before_dedup,4306,MGE3MzQ0ZTc0M2FlNzRiNDow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-07,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-07,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-07,fact_request,orphan_facts,9,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-07,fact_impression,orphan_facts,726,1a32a257f3f976c5,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-07,ml_training_table,mart_completeness,10449,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-08,impressions,staging_row_count,0,31055 rows,loaded as-is
+2026-09-08,requests,staging_row_count,0,24931 rows,loaded as-is
+2026-09-08,clicks,staging_row_count,0,1442 rows,loaded as-is
+2026-09-08,postbacks,staging_row_count,0,90 rows,loaded as-is
+2026-09-08,orders,staging_row_count,0,10910 rows,loaded as-is
+2026-09-08,impressions,duplicate_fid_before_dedup,3834,ZGI1ZjkxNWNmZmVkYWVkNjow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-08,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-08,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-08,fact_request,orphan_facts,8,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-08,fact_impression,orphan_facts,617,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-08,ml_training_table,mart_completeness,12911,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-09,impressions,staging_row_count,0,29541 rows,loaded as-is
+2026-09-09,requests,staging_row_count,0,23229 rows,loaded as-is
+2026-09-09,clicks,staging_row_count,0,1840 rows,loaded as-is
+2026-09-09,postbacks,staging_row_count,0,90 rows,loaded as-is
+2026-09-09,orders,staging_row_count,0,9914 rows,loaded as-is
+2026-09-09,impressions,duplicate_fid_before_dedup,3577,ZTU4ZjM3NzhkMDAzYTYxMjoy,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-09,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-09,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-09,fact_request,orphan_facts,3,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-09,fact_impression,orphan_facts,493,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-09,ml_training_table,mart_completeness,10873,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-10,impressions,staging_row_count,0,31509 rows,loaded as-is
+2026-09-10,requests,staging_row_count,0,25821 rows,loaded as-is
+2026-09-10,clicks,staging_row_count,0,2571 rows,loaded as-is
+2026-09-10,postbacks,staging_row_count,0,96 rows,loaded as-is
+2026-09-10,orders,staging_row_count,0,10372 rows,loaded as-is
+2026-09-10,impressions,duplicate_fid_before_dedup,3377,ODA2ZDBlNWRjY2Q3NjFlZjow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-10,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-10,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-10,fact_request,orphan_facts,5,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-10,fact_impression,orphan_facts,479,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-10,ml_training_table,mart_completeness,11886,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-11,impressions,staging_row_count,0,31869 rows,loaded as-is
+2026-09-11,requests,staging_row_count,0,25720 rows,loaded as-is
+2026-09-11,clicks,staging_row_count,0,2704 rows,loaded as-is
+2026-09-11,postbacks,staging_row_count,0,87 rows,loaded as-is
+2026-09-11,orders,staging_row_count,0,11027 rows,loaded as-is
+2026-09-11,impressions,duplicate_fid_before_dedup,3423,YzMwNjgwYzA3NjVlZDMwMToy,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-11,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-11,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-11,fact_request,orphan_facts,8,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-11,fact_impression,orphan_facts,373,193abacf3637c80f,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-11,ml_training_table,mart_completeness,10975,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-12,impressions,staging_row_count,0,28693 rows,loaded as-is
+2026-09-12,requests,staging_row_count,0,22664 rows,loaded as-is
+2026-09-12,clicks,staging_row_count,0,2737 rows,loaded as-is
+2026-09-12,postbacks,staging_row_count,0,82 rows,loaded as-is
+2026-09-12,orders,staging_row_count,0,10307 rows,loaded as-is
+2026-09-12,impressions,duplicate_fid_before_dedup,4273,NmE2YjIxYmRiYTI1ZWFkODow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-12,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-12,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-12,fact_request,orphan_facts,19,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-12,fact_impression,orphan_facts,328,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-12,ml_training_table,mart_completeness,9822,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-13,impressions,staging_row_count,0,27686 rows,loaded as-is
+2026-09-13,requests,staging_row_count,0,22020 rows,loaded as-is
+2026-09-13,clicks,staging_row_count,0,2392 rows,loaded as-is
+2026-09-13,postbacks,staging_row_count,0,89 rows,loaded as-is
+2026-09-13,orders,staging_row_count,0,10719 rows,loaded as-is
+2026-09-13,impressions,duplicate_fid_before_dedup,4145,YTZkODkxM2JmZjIxM2M4Mjow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-13,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-13,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-13,fact_request,orphan_facts,13,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-13,fact_impression,orphan_facts,267,1a32a257f3f976c5,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-13,ml_training_table,mart_completeness,9597,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-14,impressions,staging_row_count,0,33863 rows,loaded as-is
+2026-09-14,requests,staging_row_count,0,25483 rows,loaded as-is
+2026-09-14,clicks,staging_row_count,0,2931 rows,loaded as-is
+2026-09-14,postbacks,staging_row_count,0,70 rows,loaded as-is
+2026-09-14,orders,staging_row_count,0,9758 rows,loaded as-is
+2026-09-14,impressions,duplicate_fid_before_dedup,5606,MTA5MmY2YTYxNTgwYzIzYzow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-14,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-14,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-14,fact_request,orphan_facts,9,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-14,fact_impression,orphan_facts,477,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-14,ml_training_table,mart_completeness,12533,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-15,impressions,staging_row_count,0,35548 rows,loaded as-is
+2026-09-15,requests,staging_row_count,0,27254 rows,loaded as-is
+2026-09-15,clicks,staging_row_count,0,2507 rows,loaded as-is
+2026-09-15,postbacks,staging_row_count,0,73 rows,loaded as-is
+2026-09-15,orders,staging_row_count,0,9404 rows,loaded as-is
+2026-09-15,impressions,duplicate_fid_before_dedup,5689,ZjFlYjk2MzEwOWE3YjczNTow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-15,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-15,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-15,fact_request,orphan_facts,6,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-15,fact_impression,orphan_facts,415,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-15,ml_training_table,mart_completeness,14173,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-16,impressions,staging_row_count,0,34282 rows,loaded as-is
+2026-09-16,requests,staging_row_count,0,27475 rows,loaded as-is
+2026-09-16,clicks,staging_row_count,0,2040 rows,loaded as-is
+2026-09-16,postbacks,staging_row_count,0,67 rows,loaded as-is
+2026-09-16,orders,staging_row_count,0,9512 rows,loaded as-is
+2026-09-16,impressions,duplicate_fid_before_dedup,4652,NmUwODExMDkxNzQzMzFjMzow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-16,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-16,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-16,fact_request,orphan_facts,10,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-16,fact_impression,orphan_facts,285,1a32a257f3f976c5,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-16,ml_training_table,mart_completeness,13215,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-17,impressions,staging_row_count,0,43800 rows,loaded as-is
+2026-09-17,requests,staging_row_count,0,39124 rows,loaded as-is
+2026-09-17,clicks,staging_row_count,0,2022 rows,loaded as-is
+2026-09-17,postbacks,staging_row_count,0,78 rows,loaded as-is
+2026-09-17,orders,staging_row_count,0,9667 rows,loaded as-is
+2026-09-17,impressions,duplicate_fid_before_dedup,4835,MmNmMGRkMzRhN2E1MDRlYzoz,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-17,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-17,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-17,fact_request,orphan_facts,7,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-17,fact_impression,orphan_facts,329,1a32a257f3f976c5,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-17,ml_training_table,mart_completeness,23280,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-18,impressions,staging_row_count,0,47929 rows,loaded as-is
+2026-09-18,requests,staging_row_count,0,42487 rows,loaded as-is
+2026-09-18,clicks,staging_row_count,0,1783 rows,loaded as-is
+2026-09-18,postbacks,staging_row_count,0,77 rows,loaded as-is
+2026-09-18,orders,staging_row_count,0,15905 rows,loaded as-is
+2026-09-18,impressions,duplicate_fid_before_dedup,4994,NTdhMTk4MTY0YTYzOWYxNTow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-18,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-18,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-18,fact_request,orphan_facts,6,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-18,fact_impression,orphan_facts,271,1a32a257f3f976c5,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-18,ml_training_table,mart_completeness,22700,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-19,impressions,staging_row_count,0,47478 rows,loaded as-is
+2026-09-19,requests,staging_row_count,0,40299 rows,loaded as-is
+2026-09-19,clicks,staging_row_count,0,2476 rows,loaded as-is
+2026-09-19,postbacks,staging_row_count,0,73 rows,loaded as-is
+2026-09-19,orders,staging_row_count,0,25764 rows,loaded as-is
+2026-09-19,impressions,duplicate_fid_before_dedup,5886,NzM2OWE1OGIxYjcwZjY4Zjox,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-19,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-19,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-19,fact_request,orphan_facts,6,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-19,fact_impression,orphan_facts,305,193abacf3637c80f,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-19,ml_training_table,mart_completeness,11775,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-20,impressions,staging_row_count,0,57754 rows,loaded as-is
+2026-09-20,requests,staging_row_count,0,50124 rows,loaded as-is
+2026-09-20,clicks,staging_row_count,0,2602 rows,loaded as-is
+2026-09-20,postbacks,staging_row_count,0,59 rows,loaded as-is
+2026-09-20,orders,staging_row_count,0,33906 rows,loaded as-is
+2026-09-20,impressions,duplicate_fid_before_dedup,7180,ODVmNjRjMzM0Y2EyMjM4Mzow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-20,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-20,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-20,fact_request,orphan_facts,9,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-20,fact_impression,orphan_facts,245,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-20,ml_training_table,mart_completeness,12295,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-21,impressions,staging_row_count,0,52739 rows,loaded as-is
+2026-09-21,requests,staging_row_count,0,45099 rows,loaded as-is
+2026-09-21,clicks,staging_row_count,0,2334 rows,loaded as-is
+2026-09-21,postbacks,staging_row_count,0,79 rows,loaded as-is
+2026-09-21,orders,staging_row_count,0,27620 rows,loaded as-is
+2026-09-21,impressions,duplicate_fid_before_dedup,5630,MWM0NjVlZTU3ODE0MmY3Njow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-21,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-21,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-21,fact_request,orphan_facts,2,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-21,fact_impression,orphan_facts,200,1a32a257f3f976c5,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-21,ml_training_table,mart_completeness,11920,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-22,impressions,staging_row_count,0,51763 rows,loaded as-is
+2026-09-22,requests,staging_row_count,0,44684 rows,loaded as-is
+2026-09-22,clicks,staging_row_count,0,2307 rows,loaded as-is
+2026-09-22,postbacks,staging_row_count,0,67 rows,loaded as-is
+2026-09-22,orders,staging_row_count,0,25221 rows,loaded as-is
+2026-09-22,impressions,duplicate_fid_before_dedup,5646,NmI2YzJkNjYwNjY1YzdlMTow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-22,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-22,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-22,fact_request,orphan_facts,7,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-22,fact_impression,orphan_facts,221,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-22,ml_training_table,mart_completeness,13139,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-23,impressions,staging_row_count,0,52442 rows,loaded as-is
+2026-09-23,requests,staging_row_count,0,44641 rows,loaded as-is
+2026-09-23,clicks,staging_row_count,0,2424 rows,loaded as-is
+2026-09-23,postbacks,staging_row_count,0,61 rows,loaded as-is
+2026-09-23,orders,staging_row_count,0,25060 rows,loaded as-is
+2026-09-23,impressions,duplicate_fid_before_dedup,5821,OTk0NjBiNWIyZmViNWQ0NDow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-23,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-23,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-23,fact_request,orphan_facts,4,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-23,fact_impression,orphan_facts,229,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-23,ml_training_table,mart_completeness,14733,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-24,impressions,staging_row_count,0,54463 rows,loaded as-is
+2026-09-24,requests,staging_row_count,0,45202 rows,loaded as-is
+2026-09-24,clicks,staging_row_count,0,2341 rows,loaded as-is
+2026-09-24,postbacks,staging_row_count,0,69 rows,loaded as-is
+2026-09-24,orders,staging_row_count,0,23412 rows,loaded as-is
+2026-09-24,impressions,duplicate_fid_before_dedup,7008,OWEwNzk2MWFkMzdjYWNlMTow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-24,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-24,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-24,fact_request,orphan_facts,4,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-24,fact_impression,orphan_facts,177,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-24,ml_training_table,mart_completeness,18494,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-25,impressions,staging_row_count,0,44189 rows,loaded as-is
+2026-09-25,requests,staging_row_count,0,35365 rows,loaded as-is
+2026-09-25,clicks,staging_row_count,0,2286 rows,loaded as-is
+2026-09-25,postbacks,staging_row_count,0,77 rows,loaded as-is
+2026-09-25,orders,staging_row_count,0,18460 rows,loaded as-is
+2026-09-25,impressions,duplicate_fid_before_dedup,5888,N2ZiZmE5ZWVkMWFmMTFjODoy,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-25,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-25,requests,null_keys,10,request_id IS NULL,rejected; one row per non-null request_id
+2026-09-25,fact_request,orphan_facts,6,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-25,fact_impression,orphan_facts,176,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-25,ml_training_table,mart_completeness,15144,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-26,impressions,staging_row_count,0,38324 rows,loaded as-is
+2026-09-26,requests,staging_row_count,0,31277 rows,loaded as-is
+2026-09-26,clicks,staging_row_count,0,2085 rows,loaded as-is
+2026-09-26,postbacks,staging_row_count,0,77 rows,loaded as-is
+2026-09-26,orders,staging_row_count,0,18179 rows,loaded as-is
+2026-09-26,impressions,duplicate_fid_before_dedup,4842,MTAwNDNjNjFkY2JlNjA1Njoz,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-26,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-26,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-26,fact_request,orphan_facts,5,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-26,fact_impression,orphan_facts,149,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-26,ml_training_table,mart_completeness,12641,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-27,impressions,staging_row_count,0,38190 rows,loaded as-is
+2026-09-27,requests,staging_row_count,0,29903 rows,loaded as-is
+2026-09-27,clicks,staging_row_count,0,2136 rows,loaded as-is
+2026-09-27,postbacks,staging_row_count,0,62 rows,loaded as-is
+2026-09-27,orders,staging_row_count,0,17710 rows,loaded as-is
+2026-09-27,impressions,duplicate_fid_before_dedup,6240,ODRlZWI5YzdkMTdhZGU3MToy,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-27,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-27,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-27,fact_request,orphan_facts,5,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-27,fact_impression,orphan_facts,85,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-27,ml_training_table,mart_completeness,12544,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-28,impressions,staging_row_count,0,39142 rows,loaded as-is
+2026-09-28,requests,staging_row_count,0,30354 rows,loaded as-is
+2026-09-28,clicks,staging_row_count,0,1882 rows,loaded as-is
+2026-09-28,postbacks,staging_row_count,0,66 rows,loaded as-is
+2026-09-28,orders,staging_row_count,0,16082 rows,loaded as-is
+2026-09-28,impressions,duplicate_fid_before_dedup,6004,NjE2ODU5MjM2MjBmYzNkNzoy,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-28,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-28,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-28,fact_request,orphan_facts,6,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-28,fact_impression,orphan_facts,142,1a32a257f3f976c5,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-28,ml_training_table,mart_completeness,12370,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-29,impressions,staging_row_count,0,44148 rows,loaded as-is
+2026-09-29,requests,staging_row_count,0,33574 rows,loaded as-is
+2026-09-29,clicks,staging_row_count,0,2057 rows,loaded as-is
+2026-09-29,postbacks,staging_row_count,0,68 rows,loaded as-is
+2026-09-29,orders,staging_row_count,0,16166 rows,loaded as-is
+2026-09-29,impressions,duplicate_fid_before_dedup,6454,MjZmOTU5ZTlhZDZjNTA3NDow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-29,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-29,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-29,fact_request,orphan_facts,5,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-29,fact_impression,orphan_facts,151,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-29,ml_training_table,mart_completeness,17372,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-09-30,impressions,staging_row_count,0,39935 rows,loaded as-is
+2026-09-30,requests,staging_row_count,0,30665 rows,loaded as-is
+2026-09-30,clicks,staging_row_count,0,1738 rows,loaded as-is
+2026-09-30,postbacks,staging_row_count,0,57 rows,loaded as-is
+2026-09-30,orders,staging_row_count,0,16156 rows,loaded as-is
+2026-09-30,impressions,duplicate_fid_before_dedup,6299,ODIzOWJiOTA3Nzc4ZGQzMjow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-09-30,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-09-30,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-09-30,fact_request,orphan_facts,7,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-30,fact_impression,orphan_facts,142,193abacf3637c80f,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-09-30,ml_training_table,mart_completeness,13640,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-01,impressions,staging_row_count,0,34628 rows,loaded as-is
+2026-10-01,requests,staging_row_count,0,24312 rows,loaded as-is
+2026-10-01,clicks,staging_row_count,0,1817 rows,loaded as-is
+2026-10-01,postbacks,staging_row_count,0,62 rows,loaded as-is
+2026-10-01,orders,staging_row_count,0,9720 rows,loaded as-is
+2026-10-01,impressions,duplicate_fid_before_dedup,6672,ZmIxMjIwOTRmNWY5Yzk3YTow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-01,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-01,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-01,fact_request,orphan_facts,8,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-01,fact_impression,orphan_facts,231,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-01,ml_training_table,mart_completeness,16137,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-02,impressions,staging_row_count,0,30352 rows,loaded as-is
+2026-10-02,requests,staging_row_count,0,22866 rows,loaded as-is
+2026-10-02,clicks,staging_row_count,0,1609 rows,loaded as-is
+2026-10-02,postbacks,staging_row_count,0,65 rows,loaded as-is
+2026-10-02,orders,staging_row_count,0,12091 rows,loaded as-is
+2026-10-02,impressions,duplicate_fid_before_dedup,4813,ZWRmODJlNDVhNDY2ZDI2Zjow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-02,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-02,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-02,fact_request,orphan_facts,6,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-02,fact_impression,orphan_facts,215,193abacf3637c80f,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-02,ml_training_table,mart_completeness,12310,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-04,impressions,staging_row_count,0,62315 rows,loaded as-is
+2026-10-04,requests,staging_row_count,0,47653 rows,loaded as-is
+2026-10-04,clicks,staging_row_count,0,3732 rows,loaded as-is
+2026-10-04,postbacks,staging_row_count,0,115 rows,loaded as-is
+2026-10-04,orders,staging_row_count,0,28183 rows,loaded as-is
+2026-10-04,impressions,duplicate_fid_before_dedup,10996,YWIwMTJhMzQ1MzE0MGRkMjow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-04,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-04,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-04,fact_request,orphan_facts,15,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-04,fact_impression,orphan_facts,429,193abacf3637c80f,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-04,ml_training_table,mart_completeness,24074,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-05,impressions,staging_row_count,0,35671 rows,loaded as-is
+2026-10-05,requests,staging_row_count,0,26325 rows,loaded as-is
+2026-10-05,clicks,staging_row_count,0,2068 rows,loaded as-is
+2026-10-05,postbacks,staging_row_count,0,54 rows,loaded as-is
+2026-10-05,orders,staging_row_count,0,14284 rows,loaded as-is
+2026-10-05,impressions,duplicate_fid_before_dedup,6233,MGZmNTU3ZjI4MzU1NjI4Mjoy,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-05,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-05,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-05,fact_request,orphan_facts,3,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-05,fact_impression,orphan_facts,143,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-05,ml_training_table,mart_completeness,11879,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-06,impressions,staging_row_count,0,36265 rows,loaded as-is
+2026-10-06,requests,staging_row_count,0,27442 rows,loaded as-is
+2026-10-06,clicks,staging_row_count,0,1997 rows,loaded as-is
+2026-10-06,postbacks,staging_row_count,0,80 rows,loaded as-is
+2026-10-06,orders,staging_row_count,0,13529 rows,loaded as-is
+2026-10-06,impressions,duplicate_fid_before_dedup,5601,YmU0M2U0YjE3Nzc1NDE2Njoz,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-06,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-06,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-06,fact_request,orphan_facts,3,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-06,fact_impression,orphan_facts,191,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-06,ml_training_table,mart_completeness,13524,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-07,impressions,staging_row_count,0,34071 rows,loaded as-is
+2026-10-07,requests,staging_row_count,0,25084 rows,loaded as-is
+2026-10-07,clicks,staging_row_count,0,1705 rows,loaded as-is
+2026-10-07,postbacks,staging_row_count,0,61 rows,loaded as-is
+2026-10-07,orders,staging_row_count,0,13104 rows,loaded as-is
+2026-10-07,impressions,duplicate_fid_before_dedup,5577,YTY1ZDZhMWZjMTk1MWU3YToz,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-07,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-07,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-07,fact_request,orphan_facts,3,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-07,fact_impression,orphan_facts,147,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-07,ml_training_table,mart_completeness,12431,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-08,impressions,staging_row_count,0,32052 rows,loaded as-is
+2026-10-08,requests,staging_row_count,0,23546 rows,loaded as-is
+2026-10-08,clicks,staging_row_count,0,1605 rows,loaded as-is
+2026-10-08,postbacks,staging_row_count,0,74 rows,loaded as-is
+2026-10-08,orders,staging_row_count,0,12545 rows,loaded as-is
+2026-10-08,impressions,duplicate_fid_before_dedup,6322,NTRkNGI1M2IyNGM1Y2MwMTow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-08,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-08,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-08,fact_request,orphan_facts,5,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-08,fact_impression,orphan_facts,106,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-08,ml_training_table,mart_completeness,12418,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-09,impressions,staging_row_count,0,35013 rows,loaded as-is
+2026-10-09,requests,staging_row_count,0,26143 rows,loaded as-is
+2026-10-09,clicks,staging_row_count,0,1847 rows,loaded as-is
+2026-10-09,postbacks,staging_row_count,0,83 rows,loaded as-is
+2026-10-09,orders,staging_row_count,0,14945 rows,loaded as-is
+2026-10-09,impressions,duplicate_fid_before_dedup,6733,ZmQ5MmI1ZTc2YTg1MDkxNzox,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-09,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-09,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-09,fact_request,orphan_facts,3,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-09,fact_impression,orphan_facts,109,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-09,ml_training_table,mart_completeness,12427,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-10,impressions,staging_row_count,0,38084 rows,loaded as-is
+2026-10-10,requests,staging_row_count,0,27810 rows,loaded as-is
+2026-10-10,clicks,staging_row_count,0,1906 rows,loaded as-is
+2026-10-10,postbacks,staging_row_count,0,95 rows,loaded as-is
+2026-10-10,orders,staging_row_count,0,16248 rows,loaded as-is
+2026-10-10,impressions,duplicate_fid_before_dedup,7634,MzA2ZDE2NWNiYTg0NTlhYjox,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-10,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-10,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-10,fact_request,orphan_facts,7,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-10,fact_impression,orphan_facts,150,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-10,ml_training_table,mart_completeness,13091,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-11,impressions,staging_row_count,0,38692 rows,loaded as-is
+2026-10-11,requests,staging_row_count,0,29013 rows,loaded as-is
+2026-10-11,clicks,staging_row_count,0,2175 rows,loaded as-is
+2026-10-11,postbacks,staging_row_count,0,84 rows,loaded as-is
+2026-10-11,orders,staging_row_count,0,17281 rows,loaded as-is
+2026-10-11,impressions,duplicate_fid_before_dedup,7751,ODA1NDQ1ZWMwNDA3ZWVjNjoz,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-11,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-11,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-11,fact_request,orphan_facts,2,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-11,fact_impression,orphan_facts,137,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-11,ml_training_table,mart_completeness,12320,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-12,impressions,staging_row_count,0,38800 rows,loaded as-is
+2026-10-12,requests,staging_row_count,0,28383 rows,loaded as-is
+2026-10-12,clicks,staging_row_count,0,17216 rows,loaded as-is
+2026-10-12,postbacks,staging_row_count,0,105 rows,loaded as-is
+2026-10-12,orders,staging_row_count,0,15259 rows,loaded as-is
+2026-10-12,impressions,duplicate_fid_before_dedup,7226,NTRhNjFiNTYyODk1ZmZiYzox,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-12,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-12,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-12,fact_request,orphan_facts,3,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-12,fact_impression,orphan_facts,133,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-12,ml_training_table,mart_completeness,12238,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-13,impressions,staging_row_count,0,57811 rows,loaded as-is
+2026-10-13,requests,staging_row_count,0,37844 rows,loaded as-is
+2026-10-13,clicks,staging_row_count,0,19207 rows,loaded as-is
+2026-10-13,postbacks,staging_row_count,0,123 rows,loaded as-is
+2026-10-13,orders,staging_row_count,0,17120 rows,loaded as-is
+2026-10-13,impressions,duplicate_fid_before_dedup,15579,ZWFjYjNhMDc4YTk3MmYyZjox,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-13,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-13,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-13,fact_request,orphan_facts,6,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-13,fact_impression,orphan_facts,455,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-13,ml_training_table,mart_completeness,17511,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-14,impressions,staging_row_count,0,51262 rows,loaded as-is
+2026-10-14,requests,staging_row_count,0,33028 rows,loaded as-is
+2026-10-14,clicks,staging_row_count,0,15476 rows,loaded as-is
+2026-10-14,postbacks,staging_row_count,0,139 rows,loaded as-is
+2026-10-14,orders,staging_row_count,0,16471 rows,loaded as-is
+2026-10-14,impressions,duplicate_fid_before_dedup,13674,NmFmODhhNmJlYjllMmQ0ZDow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-14,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-14,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-14,fact_request,orphan_facts,9,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-14,fact_impression,orphan_facts,406,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-14,ml_training_table,mart_completeness,12611,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-15,impressions,staging_row_count,0,51047 rows,loaded as-is
+2026-10-15,requests,staging_row_count,0,34089 rows,loaded as-is
+2026-10-15,clicks,staging_row_count,0,11817 rows,loaded as-is
+2026-10-15,postbacks,staging_row_count,0,232 rows,loaded as-is
+2026-10-15,orders,staging_row_count,0,16441 rows,loaded as-is
+2026-10-15,impressions,duplicate_fid_before_dedup,12949,NzYyZTFjOTkzYTRlMGVjZDow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-15,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-15,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-15,fact_request,orphan_facts,5,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-15,fact_impression,orphan_facts,549,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-15,ml_training_table,mart_completeness,13651,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-16,impressions,staging_row_count,0,47505 rows,loaded as-is
+2026-10-16,requests,staging_row_count,0,33382 rows,loaded as-is
+2026-10-16,clicks,staging_row_count,0,9549 rows,loaded as-is
+2026-10-16,postbacks,staging_row_count,0,221 rows,loaded as-is
+2026-10-16,orders,staging_row_count,0,17432 rows,loaded as-is
+2026-10-16,impressions,duplicate_fid_before_dedup,10867,MTBmYjBjOWI2NTA0YWQ2Njow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-16,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-16,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-16,fact_request,orphan_facts,4,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-16,fact_impression,orphan_facts,593,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-16,ml_training_table,mart_completeness,12684,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-17,impressions,staging_row_count,0,46077 rows,loaded as-is
+2026-10-17,requests,staging_row_count,0,32134 rows,loaded as-is
+2026-10-17,clicks,staging_row_count,0,9062 rows,loaded as-is
+2026-10-17,postbacks,staging_row_count,0,210 rows,loaded as-is
+2026-10-17,orders,staging_row_count,0,17888 rows,loaded as-is
+2026-10-17,impressions,duplicate_fid_before_dedup,10805,Y2E2OTZjYTQ0OTUwYzk5ZDow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-17,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-17,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-17,fact_request,orphan_facts,8,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-17,fact_impression,orphan_facts,283,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-17,ml_training_table,mart_completeness,10587,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-18,impressions,staging_row_count,0,50299 rows,loaded as-is
+2026-10-18,requests,staging_row_count,0,34120 rows,loaded as-is
+2026-10-18,clicks,staging_row_count,0,9362 rows,loaded as-is
+2026-10-18,postbacks,staging_row_count,0,160 rows,loaded as-is
+2026-10-18,orders,staging_row_count,0,19730 rows,loaded as-is
+2026-10-18,impressions,duplicate_fid_before_dedup,12166,NmZjMDZjNjBjNjNjMmRmYToy,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-18,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-18,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-18,fact_request,orphan_facts,6,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-18,fact_impression,orphan_facts,277,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-18,ml_training_table,mart_completeness,10784,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-19,impressions,staging_row_count,0,56790 rows,loaded as-is
+2026-10-19,requests,staging_row_count,0,38319 rows,loaded as-is
+2026-10-19,clicks,staging_row_count,0,9036 rows,loaded as-is
+2026-10-19,postbacks,staging_row_count,0,170 rows,loaded as-is
+2026-10-19,orders,staging_row_count,0,19090 rows,loaded as-is
+2026-10-19,impressions,duplicate_fid_before_dedup,12864,ZmQyZTEyMjJhNmE5MDI2MDoz,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-19,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-19,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-19,fact_request,orphan_facts,10,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-19,fact_impression,orphan_facts,394,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-19,ml_training_table,mart_completeness,11604,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-20,impressions,staging_row_count,0,63685 rows,loaded as-is
+2026-10-20,requests,staging_row_count,0,42079 rows,loaded as-is
+2026-10-20,clicks,staging_row_count,0,8482 rows,loaded as-is
+2026-10-20,postbacks,staging_row_count,0,272 rows,loaded as-is
+2026-10-20,orders,staging_row_count,0,18452 rows,loaded as-is
+2026-10-20,impressions,duplicate_fid_before_dedup,15072,ZDE5MmY3Y2M0OWJlY2I5ZTox,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-20,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-20,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-20,fact_request,orphan_facts,6,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-20,fact_impression,orphan_facts,604,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-20,ml_training_table,mart_completeness,15045,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-21,impressions,staging_row_count,0,60539 rows,loaded as-is
+2026-10-21,requests,staging_row_count,0,41291 rows,loaded as-is
+2026-10-21,clicks,staging_row_count,0,7216 rows,loaded as-is
+2026-10-21,postbacks,staging_row_count,0,188 rows,loaded as-is
+2026-10-21,orders,staging_row_count,0,17418 rows,loaded as-is
+2026-10-21,impressions,duplicate_fid_before_dedup,13342,ZWQ0ZGIzMjYyN2Q4OWYxNDow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-21,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-21,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-21,fact_request,orphan_facts,5,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-21,fact_impression,orphan_facts,585,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-21,ml_training_table,mart_completeness,12980,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-22,impressions,staging_row_count,0,48513 rows,loaded as-is
+2026-10-22,requests,staging_row_count,0,37280 rows,loaded as-is
+2026-10-22,clicks,staging_row_count,0,7119 rows,loaded as-is
+2026-10-22,postbacks,staging_row_count,0,145 rows,loaded as-is
+2026-10-22,orders,staging_row_count,0,14543 rows,loaded as-is
+2026-10-22,impressions,duplicate_fid_before_dedup,6315,MjAyODZlN2JmMDUwOTA3Mjox,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-22,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-22,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-22,fact_request,orphan_facts,5,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-22,fact_impression,orphan_facts,359,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-22,ml_training_table,mart_completeness,13851,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-23,impressions,staging_row_count,0,72210 rows,loaded as-is
+2026-10-23,requests,staging_row_count,0,54118 rows,loaded as-is
+2026-10-23,clicks,staging_row_count,0,8433 rows,loaded as-is
+2026-10-23,postbacks,staging_row_count,0,216 rows,loaded as-is
+2026-10-23,orders,staging_row_count,0,27747 rows,loaded as-is
+2026-10-23,impressions,duplicate_fid_before_dedup,11536,NzczMDhiYTlmOGNiMmNjOTow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-23,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-23,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-23,fact_request,orphan_facts,3,c4c784225e3225a7,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-23,fact_impression,orphan_facts,670,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-23,ml_training_table,mart_completeness,24607,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-24,impressions,staging_row_count,0,76466 rows,loaded as-is
+2026-10-24,requests,staging_row_count,0,59685 rows,loaded as-is
+2026-10-24,clicks,staging_row_count,0,7838 rows,loaded as-is
+2026-10-24,postbacks,staging_row_count,0,227 rows,loaded as-is
+2026-10-24,orders,staging_row_count,0,37343 rows,loaded as-is
+2026-10-24,impressions,duplicate_fid_before_dedup,9391,YTNjMTVlMDY2MzEzOWZlODow,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-24,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-24,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-24,fact_request,orphan_facts,2,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-24,fact_impression,orphan_facts,218,10991be7724082be,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-24,ml_training_table,mart_completeness,36775,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"
+2026-10-25,impressions,staging_row_count,0,68904 rows,loaded as-is
+2026-10-25,requests,staging_row_count,0,56231 rows,loaded as-is
+2026-10-25,clicks,staging_row_count,0,8382 rows,loaded as-is
+2026-10-25,postbacks,staging_row_count,0,232 rows,loaded as-is
+2026-10-25,orders,staging_row_count,0,36895 rows,loaded as-is
+2026-10-25,impressions,duplicate_fid_before_dedup,5980,ZGYwY2EwM2EyZmM1MjhkNjo0,kept latest by created_at/impression_id; rest rejected; see reconciliation.csv
+2026-10-25,impressions,null_keys,0,none,logged; invalid fid kept with NULL context in fact_impression
+2026-10-25,requests,null_keys,0,none,rejected; one row per non-null request_id
+2026-10-25,fact_request,orphan_facts,4,d6ba6c841111479b,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-25,fact_impression,orphan_facts,217,193abacf3637c80f,"preserved with NULL dimension attributes (LEFT JOIN), not dropped"
+2026-10-25,ml_training_table,mart_completeness,36449,amount_usd NULL,"kept; amount_usd NULL where FX/rate missing, device_type unknown where UA unparseable"

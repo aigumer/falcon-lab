@@ -1,0 +1,2110 @@
+26/12/11 20:28:52 WARN Utils: Your hostname, aidar resolves to a loopback address: 127.0.1.1; using 192.168.1.150 instead (on interface wlp4s0)
+26/12/11 20:28:52 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+:: loading settings :: url = jar:file:/opt/spark/spark-3.5.10-bin-hadoop3/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /home/aidar/.ivy2/cache
+The jars for the packages stored in: /home/aidar/.ivy2/jars
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-5adcf14d-2932-42e1-96b2-5da510242c63;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.12;3.2.0 in central
+	found io.delta#delta-storage;3.2.0 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 99ms :: artifacts dl 3ms
+	:: modules in use:
+	io.delta#delta-spark_2.12;3.2.0 from central in [default]
+	io.delta#delta-storage;3.2.0 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-5adcf14d-2932-42e1-96b2-5da510242c63
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/3ms)
+26/12/11 20:28:52 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/11 20:28:57 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[Stage 7:>                                                        (0 + 32) / 50]                                                                                [Stage 13:>                                                         (0 + 1) / 1]                                                                                [Stage 1488:>               (0 + 2) / 2][Stage 1489:>               (0 + 2) / 2][Stage 1488:========>       (1 + 1) / 2][Stage 1489:========>       (1 + 1) / 2]                                                                                [Stage 1563:>               (0 + 2) / 2][Stage 1564:>               (0 + 2) / 2][Stage 1563:========>       (1 + 1) / 2][Stage 1564:========>       (1 + 1) / 2]26/12/11 20:29:49 WARN DAGScheduler: Broadcasting large task binary with size 1181.4 KiB
+                                                                                [Stage 1622:>               (0 + 2) / 2][Stage 1623:>               (0 + 2) / 2][Stage 1622:========>       (1 + 1) / 2][Stage 1623:========>       (1 + 1) / 2]                                                                                [Stage 3051:>               (0 + 2) / 2][Stage 3052:>               (0 + 2) / 2][Stage 3051:========>       (1 + 1) / 2][Stage 3052:========>       (1 + 1) / 2]                                                                                [Stage 3125:>               (0 + 2) / 2][Stage 3126:>               (0 + 2) / 2][Stage 3125:========>       (1 + 1) / 2][Stage 3126:========>       (1 + 1) / 2]26/12/11 20:30:33 WARN DAGScheduler: Broadcasting large task binary with size 1181.7 KiB
+                                                                                [Stage 3184:>               (0 + 2) / 2][Stage 3185:>               (0 + 2) / 2][Stage 3184:========>       (1 + 1) / 2][Stage 3185:========>       (1 + 1) / 2][Stage 3184:============================>                           (1 + 1) / 2]                                                                                [Stage 4485:>                                                     (0 + 10) / 10][Stage 4485:=================================================>     (9 + 1) / 10]                                                                                [Stage 4575:>               (0 + 3) / 3][Stage 4576:>               (0 + 3) / 3][Stage 4575:==========>     (2 + 1) / 3][Stage 4576:=====>          (1 + 2) / 3][Stage 4576:==================>                                     (1 + 2) / 3][Stage 4576:=====================================>                  (2 + 1) / 3]                                                                                [Stage 4649:>               (0 + 3) / 3][Stage 4650:>               (0 + 3) / 3][Stage 4649:==========>     (2 + 1) / 3][Stage 4650:=====>          (1 + 2) / 3][Stage 4650:=====================================>                  (2 + 1) / 3]26/12/11 20:31:14 WARN DAGScheduler: Broadcasting large task binary with size 1181.9 KiB
+                                                                                [Stage 4719:>               (0 + 3) / 3][Stage 4720:>               (0 + 3) / 3][Stage 4719:==========>     (2 + 1) / 3][Stage 4720:==========>     (2 + 1) / 3]                                                                                started: date=2026-08-24, spark=3.5.10
+
+staging summary for dt=2026-08-24
+table                   status          rows
+requests                loaded         16696
+impressions             loaded         22637
+clicks                  loaded          1062
+postbacks               loaded            54
+orders                  loaded          9948
+placement               loaded          1656
+site                    loaded          1634
+publisher               loaded            26
+platform                loaded            18
+category                loaded           115
+banner                  loaded           975
+campaign                loaded           279
+advertiser              loaded           154
+site_enrichment         loaded          1443
+campaign_enrichment     loaded           245
+TOTAL                                  56942
+[warehouse] dim_placement snapshot=2026-08-24 rows=1656
+[warehouse] dim_banner snapshot=2026-08-24 rows=975
+
+warehouse summary for snapshot_date=2026-08-24
+table                   rows
+dim_placement           1656
+dim_banner               975
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-08-24 requests_with_null_placement_id=14
+[quality] fact_request dt=2026-08-24 requests_without_dim_placement=4
+[quality] fact_impression dt=2026-08-24 duplicate_fids=1370; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-08-24 rows_raw=22637 rows_deduped=18976
+[quality] fact_impression dt=2026-08-24 impressions_without_dim_banner=595
+[quality] fact_impression dt=2026-08-24 impressions_without_click=17942
+[quality] fact_impression dt=2026-08-24 impressions_without_postback=18920
+
+fact summary for dt=2026-08-24
+  fact_request: rows=16696 distinct_request_id=16696 without_dim_placement=18
+  fact_impression: rows=18972 distinct_fid=18972 clicks=1034 conversions=56 revenue=1228.9199999999998
+  fact_impression orphans: without_dim_banner=594 without_fact_request=0 without_click=17938 without_postback=18916 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-08-24 rows=18972 request_missing=0 amount_missing=6041 currency_missing=5935 fx_rate_missing=58
+[mart] wrote output/mart/ml_training_table dt=2026-08-24
+
+ml mart summary for dt=2026-08-24
+  rows=18972 distinct_fid=18972
+  amount_usd_null=6903 (36.39%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1034 conversions=56
+
+staging summary for dt=2026-08-25
+table                   status          rows
+requests                loaded         21861
+impressions             loaded         25372
+clicks                  loaded          1060
+postbacks               loaded            62
+orders                  loaded         11324
+placement               loaded          1665
+site                    loaded          1640
+publisher               loaded            27
+platform                loaded            18
+category                loaded           115
+banner                  loaded           988
+campaign                loaded           283
+advertiser              loaded           156
+site_enrichment         loaded          1445
+campaign_enrichment     loaded           247
+TOTAL                                  66263
+[warehouse] dim_placement snapshot=2026-08-25 rows=1665
+[warehouse] dim_banner snapshot=2026-08-25 rows=988
+
+warehouse summary for snapshot_date=2026-08-25
+table                   rows
+dim_placement           1665
+dim_banner               988
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-08-25 requests_with_null_placement_id=27
+[quality] fact_request dt=2026-08-25 requests_without_dim_placement=6
+[quality] fact_impression dt=2026-08-25 duplicate_fids=1282; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-08-25 rows_raw=25372 rows_deduped=22128
+[quality] fact_impression dt=2026-08-25 impressions_without_dim_banner=432
+[quality] fact_impression dt=2026-08-25 impressions_without_click=21082
+[quality] fact_impression dt=2026-08-25 impressions_without_postback=22068
+
+fact summary for dt=2026-08-25
+  fact_request: rows=21861 distinct_request_id=21861 without_dim_placement=33
+  fact_impression: rows=22128 distinct_fid=22128 clicks=1046 conversions=60 revenue=1546.5299999999995
+  fact_impression orphans: without_dim_banner=432 without_fact_request=0 without_click=21082 without_postback=22068 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-08-25 rows=22128 request_missing=0 amount_missing=8122 currency_missing=8347 fx_rate_missing=36
+[mart] wrote output/mart/ml_training_table dt=2026-08-25
+
+ml mart summary for dt=2026-08-25
+  rows=22128 distinct_fid=22128
+  amount_usd_null=8987 (40.61%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1046 conversions=60
+
+staging summary for dt=2026-08-26
+table                   status          rows
+requests                loaded         20794
+impressions             loaded         25536
+clicks                  loaded          1103
+postbacks               loaded            78
+orders                  loaded         10958
+placement               loaded          1669
+site                    loaded          1644
+publisher               loaded            27
+platform                loaded            18
+category                loaded           115
+banner                  loaded           989
+campaign                loaded           283
+advertiser              loaded           156
+site_enrichment         loaded          1445
+campaign_enrichment     loaded           251
+TOTAL                                  65066
+[warehouse] dim_placement snapshot=2026-08-26 rows=1669
+[warehouse] dim_banner snapshot=2026-08-26 rows=989
+
+warehouse summary for snapshot_date=2026-08-26
+table                   rows
+dim_placement           1669
+dim_banner               989
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-08-26 requests_with_null_placement_id=16
+[quality] fact_request dt=2026-08-26 requests_without_dim_placement=5
+[quality] fact_impression dt=2026-08-26 duplicate_fids=1239; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-08-26 rows_raw=25536 rows_deduped=22559
+[quality] fact_impression dt=2026-08-26 impressions_without_dim_banner=496
+[quality] fact_impression dt=2026-08-26 impressions_without_click=21492
+[quality] fact_impression dt=2026-08-26 impressions_without_postback=22491
+
+fact summary for dt=2026-08-26
+  fact_request: rows=20794 distinct_request_id=20794 without_dim_placement=21
+  fact_impression: rows=22559 distinct_fid=22559 clicks=1067 conversions=68 revenue=1612.0399999999995
+  fact_impression orphans: without_dim_banner=496 without_fact_request=0 without_click=21492 without_postback=22491 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-08-26 rows=22559 request_missing=0 amount_missing=7345 currency_missing=7468 fx_rate_missing=25
+[mart] wrote output/mart/ml_training_table dt=2026-08-26
+
+ml mart summary for dt=2026-08-26
+  rows=22559 distinct_fid=22559
+  amount_usd_null=8172 (36.23%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1067 conversions=68
+
+staging summary for dt=2026-08-27
+table                   status          rows
+requests                loaded         21014
+impressions             loaded         25453
+clicks                  loaded          1113
+postbacks               loaded            62
+orders                  loaded         11138
+placement               loaded          1671[Stage 6019:===========>                                           (2 + 8) / 10]                                                                                [Stage 6109:>               (0 + 3) / 3][Stage 6110:>               (0 + 3) / 3][Stage 6109:==========>     (2 + 1) / 3][Stage 6110:==========>     (2 + 1) / 3]                                                                                [Stage 6185:>               (0 + 3) / 3][Stage 6186:>               (0 + 3) / 3]26/12/11 20:31:57 WARN DAGScheduler: Broadcasting large task binary with size 1181.9 KiB
+                                                                                [Stage 6244:>               (0 + 3) / 3][Stage 6245:>               (0 + 3) / 3][Stage 6244:=====>          (1 + 2) / 3][Stage 6245:=====>          (1 + 2) / 3]                                                                                [Stage 7597:===========>                                           (2 + 8) / 10]                                                                                [Stage 7687:>                                                       (0 + 3) / 3][Stage 7687:>               (0 + 3) / 3][Stage 7688:>               (0 + 3) / 3][Stage 7687:=====>          (1 + 2) / 3][Stage 7688:=====>          (1 + 2) / 3]                                                                                [Stage 7761:>               (0 + 3) / 3][Stage 7762:>               (0 + 3) / 3][Stage 7761:=====>          (1 + 2) / 3][Stage 7762:=====>          (1 + 2) / 3][Stage 7761:==========>     (2 + 1) / 3][Stage 7762:==========>     (2 + 1) / 3]26/12/11 20:32:39 WARN DAGScheduler: Broadcasting large task binary with size 1181.9 KiB
+                                                                                [Stage 7820:>               (0 + 3) / 3][Stage 7821:>               (0 + 3) / 3][Stage 7820:=====>          (1 + 2) / 3][Stage 7821:=====>          (1 + 2) / 3][Stage 7820:==========>     (2 + 1) / 3][Stage 7821:==========>     (2 + 1) / 3]                                                                                [Stage 9257:>                                                     (0 + 10) / 10]                                                                                [Stage 9347:>               (0 + 3) / 3][Stage 9348:>               (0 + 3) / 3][Stage 9347:=====>          (1 + 2) / 3][Stage 9348:=====>          (1 + 2) / 3][Stage 9347:==========>     (2 + 1) / 3][Stage 9348:=====>          (1 + 2) / 3][Stage 9347:==========>     (2 + 1) / 3][Stage 9348:==========>     (2 + 1) / 3]                                                                                [Stage 9421:>               (0 + 3) / 3][Stage 9422:>               (0 + 3) / 3][Stage 9421:=====>          (1 + 2) / 3][Stage 9422:=====>          (1 + 2) / 3][Stage 9421:==========>     (2 + 1) / 3][Stage 9422:==========>     (2 + 1) / 3]26/12/11 20:33:26 WARN DAGScheduler: Broadcasting large task binary with size 1181.9 KiB
+                                                                                [Stage 9480:>               (0 + 3) / 3][Stage 9481:>               (0 + 3) / 3][Stage 9480:=====>          (1 + 2) / 3][Stage 9481:=====>          (1 + 2) / 3][Stage 9480:==========>     (2 + 1) / 3][Stage 9481:==========>     (2 + 1) / 3]                                                                                
+site                    loaded          1646
+publisher               loaded            27
+platform                loaded            18
+category                loaded           115
+banner                  loaded           994
+campaign                loaded           285
+advertiser              loaded           158
+site_enrichment         loaded          1445
+campaign_enrichment     loaded           252
+TOTAL                                  65391
+[warehouse] dim_placement snapshot=2026-08-27 rows=1671
+[warehouse] dim_banner snapshot=2026-08-27 rows=994
+
+warehouse summary for snapshot_date=2026-08-27
+table                   rows
+dim_placement           1671
+dim_banner               994
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-08-27 requests_with_null_placement_id=18
+[quality] fact_request dt=2026-08-27 requests_without_dim_placement=4
+[quality] fact_impression dt=2026-08-27 duplicate_fids=1260; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-08-27 rows_raw=25453 rows_deduped=22404
+[quality] fact_impression dt=2026-08-27 impressions_without_dim_banner=711
+[quality] fact_impression dt=2026-08-27 impressions_without_click=21350
+[quality] fact_impression dt=2026-08-27 impressions_without_postback=22351
+
+fact summary for dt=2026-08-27
+  fact_request: rows=21014 distinct_request_id=21014 without_dim_placement=22
+  fact_impression: rows=22404 distinct_fid=22404 clicks=1054 conversions=53 revenue=1221.8999999999996
+  fact_impression orphans: without_dim_banner=711 without_fact_request=0 without_click=21350 without_postback=22351 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-08-27 rows=22404 request_missing=0 amount_missing=7612 currency_missing=7686 fx_rate_missing=0
+[mart] wrote output/mart/ml_training_table dt=2026-08-27
+
+ml mart summary for dt=2026-08-27
+  rows=22404 distinct_fid=22404
+  amount_usd_null=8373 (37.37%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1054 conversions=53
+
+staging summary for dt=2026-08-28
+table                   status          rows
+requests                loaded         23307
+impressions             loaded         33994
+clicks                  loaded          1428
+postbacks               loaded            78
+orders                  loaded         12220
+placement               loaded          1671
+site                    loaded          1646
+publisher               loaded            27
+platform                loaded            18
+category                loaded           115
+banner                  loaded           994
+campaign                loaded           285
+advertiser              loaded           158
+site_enrichment         loaded          1446
+campaign_enrichment     loaded           253
+TOTAL                                  77640
+[warehouse] dim_placement snapshot=2026-08-28 rows=1671
+[warehouse] dim_banner snapshot=2026-08-28 rows=994
+
+warehouse summary for snapshot_date=2026-08-28
+table                   rows
+dim_placement           1671
+dim_banner               994
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-08-28 requests_with_null_placement_id=33
+[quality] fact_request dt=2026-08-28 requests_without_dim_placement=6
+[quality] fact_impression dt=2026-08-28 duplicate_fids=2507; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-08-28 rows_raw=33994 rows_deduped=26985
+[quality] fact_impression dt=2026-08-28 impressions_without_dim_banner=936
+[quality] fact_impression dt=2026-08-28 impressions_without_click=25595
+[quality] fact_impression dt=2026-08-28 impressions_without_postback=26913
+
+fact summary for dt=2026-08-28
+  fact_request: rows=23307 distinct_request_id=23307 without_dim_placement=39
+  fact_impression: rows=26985 distinct_fid=26985 clicks=1390 conversions=72 revenue=1779.3299999999997
+  fact_impression orphans: without_dim_banner=936 without_fact_request=0 without_click=25595 without_postback=26913 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-08-28 rows=26985 request_missing=0 amount_missing=9259 currency_missing=9438 fx_rate_missing=23
+[mart] wrote output/mart/ml_training_table dt=2026-08-28
+
+ml mart summary for dt=2026-08-28
+  rows=26985 distinct_fid=26985
+  amount_usd_null=10053 (37.25%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1390 conversions=72
+
+staging summary for dt=2026-08-29
+table                   status          rows
+requests                loaded         21794
+impressions             loaded         35399
+clicks                  loaded          1405
+postbacks               loaded            69
+orders                  loaded         11383
+placement               loaded          1673
+site                    loaded          1648
+publisher               loaded            27
+platform                loaded            18
+category                loaded           115
+banner                  loaded           994
+campaign                loaded           285
+advertiser              loaded           158
+site_enrichment         loaded          1447
+campaign_enrichment     loaded           253
+TOTAL                                  76668
+[warehouse] dim_placement snapshot=2026-08-29 rows=1673
+[warehouse] dim_banner snapshot=2026-08-29 rows=994
+
+warehouse summary for snapshot_date=2026-08-29
+table                   rows
+dim_placement           1673
+dim_banner               994
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-08-29 requests_with_null_placement_id=20
+[quality] fact_request dt=2026-08-29 requests_without_dim_placement=3
+[quality] fact_impression dt=2026-08-29 duplicate_fids=3382; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-08-29 rows_raw=35399 rows_deduped=25422
+[quality] fact_impression dt=2026-08-29 impressions_without_dim_banner=795
+[quality] fact_impression dt=2026-08-29 impressions_without_click=24064
+[quality] fact_impression dt=2026-08-29 impressions_without_postback=25357
+
+fact summary for dt=2026-08-29
+  fact_request: rows=21794 distinct_request_id=21794 without_dim_placement=23
+  fact_impression: rows=25422 distinct_fid=25422 clicks=1358 conversions=65 revenue=1715.3399999999995
+  fact_impression orphans: without_dim_banner=795 without_fact_request=0 without_click=24064 without_postback=25357 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-08-29 rows=25422 request_missing=0 amount_missing=9919 currency_missing=9896 fx_rate_missing=8
+[mart] wrote output/mart/ml_training_table dt=2026-08-29
+
+ml mart summary for dt=2026-08-29
+  rows=25422 distinct_fid=25422
+  amount_usd_null=10501 (41.31%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1358 conversions=65
+
+staging summary for dt=2026-08-30
+table                   status          rows
+requests                loaded         21432
+impressions             loaded         33797
+clicks                  loaded          1274
+postbacks               loaded            73
+orders                  loaded         11584
+placement               loaded          1674
+site                    loaded          1649
+publisher               loaded            27
+platform                loaded            18[Stage 10787:===========================>                          (5 + 5) / 10]                                                                                [Stage 10877:>              (0 + 3) / 3][Stage 10878:>              (0 + 3) / 3][Stage 10877:=====>         (1 + 2) / 3][Stage 10878:=====>         (1 + 2) / 3][Stage 10877:==========>    (2 + 1) / 3][Stage 10878:==========>    (2 + 1) / 3]                                                                                [Stage 10951:>              (0 + 3) / 3][Stage 10952:>              (0 + 3) / 3][Stage 10951:=====>         (1 + 2) / 3][Stage 10952:>              (0 + 3) / 3][Stage 10951:==========>    (2 + 1) / 3][Stage 10952:==========>    (2 + 1) / 3]26/12/11 20:34:09 WARN DAGScheduler: Broadcasting large task binary with size 1181.9 KiB
+                                                                                [Stage 11010:>              (0 + 3) / 3][Stage 11011:>              (0 + 3) / 3][Stage 11010:>              (0 + 3) / 3][Stage 11011:=====>         (1 + 2) / 3][Stage 11010:==========>    (2 + 1) / 3][Stage 11011:==========>    (2 + 1) / 3]                                                                                [Stage 12337:>                                                    (0 + 10) / 10][Stage 12337:================>                                     (3 + 7) / 10]                                                                                [Stage 12427:>              (0 + 3) / 3][Stage 12428:>              (0 + 3) / 3][Stage 12427:==========>    (2 + 1) / 3][Stage 12428:=====>         (1 + 2) / 3][Stage 12427:==========>    (2 + 1) / 3][Stage 12428:==========>    (2 + 1) / 3]                                                                                [Stage 12501:>                                                      (0 + 3) / 3][Stage 12501:>              (0 + 3) / 3][Stage 12502:>              (0 + 3) / 3][Stage 12501:>              (0 + 3) / 3][Stage 12502:=====>         (1 + 2) / 3][Stage 12501:==========>    (2 + 1) / 3][Stage 12502:==========>    (2 + 1) / 3]26/12/11 20:34:53 WARN DAGScheduler: Broadcasting large task binary with size 1181.9 KiB
+                                                                                [Stage 12560:>              (0 + 3) / 3][Stage 12561:>              (0 + 3) / 3][Stage 12560:==========>    (2 + 1) / 3][Stage 12561:==========>    (2 + 1) / 3]                                                                                [Stage 13866:>                                                    (0 + 10) / 10][Stage 13866:==========>                                           (2 + 8) / 10][Stage 13870:>                                                      (0 + 1) / 1]                                                                                [Stage 13956:>              (0 + 3) / 3][Stage 13957:>              (0 + 3) / 3][Stage 13956:=====>         (1 + 2) / 3][Stage 13957:=====>         (1 + 2) / 3][Stage 13956:====================================>                  (2 + 1) / 3]                                                                                [Stage 14030:>              (0 + 3) / 3][Stage 14031:>              (0 + 3) / 3][Stage 14030:>              (0 + 3) / 3][Stage 14031:=====>         (1 + 2) / 3][Stage 14030:==========>    (2 + 1) / 3][Stage 14031:==========>    (2 + 1) / 3]26/12/11 20:35:37 WARN DAGScheduler: Broadcasting large task binary with size 1182.0 KiB
+                                                                                [Stage 14089:>              (0 + 3) / 3][Stage 14090:>              (0 + 3) / 3][Stage 14089:=====>         (1 + 2) / 3][Stage 14090:=====>         (1 + 2) / 3]                                                                                
+category                loaded           115
+banner                  loaded           994
+campaign                loaded           285
+advertiser              loaded           158
+site_enrichment         loaded          1447
+campaign_enrichment     loaded           253
+TOTAL                                  74780
+[warehouse] dim_placement snapshot=2026-08-30 rows=1674
+[warehouse] dim_banner snapshot=2026-08-30 rows=994
+
+warehouse summary for snapshot_date=2026-08-30
+table                   rows
+dim_placement           1674
+dim_banner               994
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-08-30 requests_with_null_placement_id=21
+[quality] fact_request dt=2026-08-30 requests_without_dim_placement=9
+[quality] fact_impression dt=2026-08-30 duplicate_fids=3355; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-08-30 rows_raw=33797 rows_deduped=24510
+[quality] fact_impression dt=2026-08-30 impressions_without_dim_banner=613
+[quality] fact_impression dt=2026-08-30 impressions_without_click=23274
+[quality] fact_impression dt=2026-08-30 impressions_without_postback=24443
+
+fact summary for dt=2026-08-30
+  fact_request: rows=21432 distinct_request_id=21432 without_dim_placement=30
+  fact_impression: rows=24510 distinct_fid=24510 clicks=1236 conversions=67 revenue=1471.1800000000003
+  fact_impression orphans: without_dim_banner=613 without_fact_request=0 without_click=23274 without_postback=24443 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-08-30 rows=24510 request_missing=0 amount_missing=10007 currency_missing=9934 fx_rate_missing=6
+[mart] wrote output/mart/ml_training_table dt=2026-08-30
+
+ml mart summary for dt=2026-08-30
+  rows=24510 distinct_fid=24510
+  amount_usd_null=10489 (42.79%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1236 conversions=67
+
+staging summary for dt=2026-08-31
+table                   status          rows
+requests                loaded         22399
+impressions             loaded         30716
+clicks                  loaded          1358
+postbacks               loaded            78
+orders                  loaded         10698
+placement               loaded          1675
+site                    loaded          1650
+publisher               loaded            27
+platform                loaded            18
+category                loaded           115
+banner                  loaded           994
+campaign                loaded           285
+advertiser              loaded           158
+site_enrichment         loaded          1447
+campaign_enrichment     loaded           253
+TOTAL                                  71871
+[warehouse] dim_placement snapshot=2026-08-31 rows=1675
+[warehouse] dim_banner snapshot=2026-08-31 rows=994
+
+warehouse summary for snapshot_date=2026-08-31
+table                   rows
+dim_placement           1675
+dim_banner               994
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-08-31 requests_with_null_placement_id=24
+[quality] fact_request dt=2026-08-31 requests_without_dim_placement=7
+[quality] fact_impression dt=2026-08-31 duplicate_fids=1570; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-08-31 rows_raw=30716 rows_deduped=26368
+[quality] fact_impression dt=2026-08-31 impressions_without_dim_banner=663
+[quality] fact_impression dt=2026-08-31 impressions_without_click=25061
+[quality] fact_impression dt=2026-08-31 impressions_without_postback=26303
+
+fact summary for dt=2026-08-31
+  fact_request: rows=22399 distinct_request_id=22399 without_dim_placement=31
+  fact_impression: rows=26368 distinct_fid=26368 clicks=1307 conversions=65 revenue=1490.029999999999
+  fact_impression orphans: without_dim_banner=663 without_fact_request=0 without_click=25061 without_postback=26303 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-08-31 rows=26368 request_missing=0 amount_missing=10384 currency_missing=10582 fx_rate_missing=11
+[mart] wrote output/mart/ml_training_table dt=2026-08-31
+
+ml mart summary for dt=2026-08-31
+  rows=26368 distinct_fid=26368
+  amount_usd_null=11160 (42.32%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1307 conversions=65
+
+staging summary for dt=2026-09-01
+table                   status          rows
+requests                loaded         24624
+impressions             loaded         28614
+clicks                  loaded          1412
+postbacks               loaded            80
+orders                  loaded         10921
+placement               loaded          1677
+site                    loaded          1652
+publisher               loaded            27
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1000
+campaign                loaded           287
+advertiser              loaded           159
+site_enrichment         loaded          1447
+campaign_enrichment     loaded           253
+TOTAL                                  72286
+[warehouse] dim_placement snapshot=2026-09-01 rows=1677
+[warehouse] dim_banner snapshot=2026-09-01 rows=1000
+
+warehouse summary for snapshot_date=2026-09-01
+table                   rows
+dim_placement           1677
+dim_banner              1000
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-01 requests_with_null_placement_id=27
+[quality] fact_request dt=2026-09-01 requests_without_dim_placement=4
+[quality] fact_impression dt=2026-09-01 duplicate_fids=339; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-01 rows_raw=28614 rows_deduped=28193
+[quality] fact_impression dt=2026-09-01 impressions_without_dim_banner=495
+[quality] fact_impression dt=2026-09-01 impressions_without_click=26834
+[quality] fact_impression dt=2026-09-01 impressions_without_postback=28130
+
+fact summary for dt=2026-09-01
+  fact_request: rows=24624 distinct_request_id=24624 without_dim_placement=31
+  fact_impression: rows=28193 distinct_fid=28193 clicks=1359 conversions=63 revenue=1455.08
+  fact_impression orphans: without_dim_banner=495 without_fact_request=0 without_click=26834 without_postback=28130 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-01 rows=28193 request_missing=0 amount_missing=11071 currency_missing=11028 fx_rate_missing=13
+[mart] wrote output/mart/ml_training_table dt=2026-09-01
+
+ml mart summary for dt=2026-09-01
+  rows=28193 distinct_fid=28193
+  amount_usd_null=11954 (42.40%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1359 conversions=63
+
+staging summary for dt=2026-09-02
+table                   status          rows
+requests                loaded         23660
+impressions             loaded         37425
+clicks                  loaded          1424
+postbacks               loaded            69
+orders                  loaded         10795
+placement               loaded          1680[Stage 15395:>                                                    (0 + 10) / 10]                                                                                [Stage 15485:>                                                      (0 + 3) / 3][Stage 15485:>              (0 + 3) / 3][Stage 15486:>              (0 + 3) / 3][Stage 15485:=====>         (1 + 2) / 3][Stage 15486:>              (0 + 3) / 3][Stage 15485:==========>    (2 + 1) / 3][Stage 15486:==========>    (2 + 1) / 3][Stage 15486:====================================>                  (2 + 1) / 3]                                                                                [Stage 15559:>              (0 + 3) / 3][Stage 15560:>              (0 + 3) / 3][Stage 15559:==========>    (2 + 1) / 3][Stage 15560:==========>    (2 + 1) / 3][Stage 15560:====================================>                  (2 + 1) / 3]26/12/11 20:36:22 WARN DAGScheduler: Broadcasting large task binary with size 1181.9 KiB
+                                                                                [Stage 15618:>              (0 + 3) / 3][Stage 15619:>              (0 + 3) / 3][Stage 15618:==========>    (2 + 1) / 3][Stage 15619:==========>    (2 + 1) / 3]                                                                                [Stage 16924:>                                                    (0 + 10) / 10][Stage 16924:==========>                                           (2 + 8) / 10]                                                                                [Stage 17014:>              (0 + 3) / 3][Stage 17015:>              (0 + 3) / 3][Stage 17014:==========>    (2 + 1) / 3][Stage 17015:=====>         (1 + 2) / 3]                                                                                [Stage 17088:>              (0 + 3) / 3][Stage 17089:>              (0 + 3) / 3][Stage 17088:=====>         (1 + 2) / 3][Stage 17089:=====>         (1 + 2) / 3]26/12/11 20:37:06 WARN DAGScheduler: Broadcasting large task binary with size 1181.9 KiB
+                                                                                [Stage 17147:>              (0 + 3) / 3][Stage 17148:>              (0 + 3) / 3][Stage 17147:>              (0 + 3) / 3][Stage 17148:=====>         (1 + 2) / 3]                                                                                [Stage 18467:>                                                    (0 + 10) / 10][Stage 18471:>                                                      (0 + 2) / 2]                                                                                [Stage 18570:>              (0 + 3) / 3][Stage 18571:>              (0 + 3) / 3][Stage 18570:=====>         (1 + 2) / 3][Stage 18571:=====>         (1 + 2) / 3]                                                                                
+site                    loaded          1655
+publisher               loaded            27
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1002
+campaign                loaded           287
+advertiser              loaded           159
+site_enrichment         loaded          1447
+campaign_enrichment     loaded           253
+TOTAL                                  80016
+[warehouse] dim_placement snapshot=2026-09-02 rows=1680
+[warehouse] dim_banner snapshot=2026-09-02 rows=1002
+
+warehouse summary for snapshot_date=2026-09-02
+table                   rows
+dim_placement           1680
+dim_banner              1002
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-02 requests_with_null_placement_id=24
+[quality] fact_request dt=2026-09-02 requests_without_dim_placement=9
+[quality] fact_impression dt=2026-09-02 duplicate_fids=3415; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-02 rows_raw=37425 rows_deduped=28041
+[quality] fact_impression dt=2026-09-02 impressions_without_dim_banner=589
+[quality] fact_impression dt=2026-09-02 impressions_without_click=26680
+[quality] fact_impression dt=2026-09-02 impressions_without_postback=27980
+
+fact summary for dt=2026-09-02
+  fact_request: rows=23660 distinct_request_id=23660 without_dim_placement=33
+  fact_impression: rows=28041 distinct_fid=28041 clicks=1361 conversions=61 revenue=2143.4999999999995
+  fact_impression orphans: without_dim_banner=589 without_fact_request=0 without_click=26680 without_postback=27980 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-02 rows=28041 request_missing=0 amount_missing=11317 currency_missing=11212 fx_rate_missing=27
+[mart] wrote output/mart/ml_training_table dt=2026-09-02
+
+ml mart summary for dt=2026-09-02
+  rows=28041 distinct_fid=28041
+  amount_usd_null=12196 (43.49%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1361 conversions=61
+
+staging summary for dt=2026-09-03
+table                   status          rows
+requests                loaded         24188
+impressions             loaded         32825
+clicks                  loaded          1512
+postbacks               loaded            73
+orders                  loaded         11177
+placement               loaded          1681
+site                    loaded          1656
+publisher               loaded            28
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1005
+campaign                loaded           287
+advertiser              loaded           159
+site_enrichment         loaded          1447
+campaign_enrichment     loaded           253
+TOTAL                                  76424
+[warehouse] dim_placement snapshot=2026-09-03 rows=1681
+[warehouse] dim_banner snapshot=2026-09-03 rows=1005
+
+warehouse summary for snapshot_date=2026-09-03
+table                   rows
+dim_placement           1681
+dim_banner              1005
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-03 requests_with_null_placement_id=22
+[quality] fact_request dt=2026-09-03 requests_without_dim_placement=3
+[quality] fact_impression dt=2026-09-03 duplicate_fids=2288; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-03 rows_raw=32825 rows_deduped=26289
+[quality] fact_impression dt=2026-09-03 impressions_without_dim_banner=664
+[quality] fact_impression dt=2026-09-03 impressions_without_click=25059
+[quality] fact_impression dt=2026-09-03 impressions_without_postback=26221
+
+fact summary for dt=2026-09-03
+  fact_request: rows=24188 distinct_request_id=24188 without_dim_placement=25
+  fact_impression: rows=26289 distinct_fid=26289 clicks=1230 conversions=68 revenue=1502.97
+  fact_impression orphans: without_dim_banner=664 without_fact_request=0 without_click=25059 without_postback=26221 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-03 rows=26289 request_missing=0 amount_missing=10832 currency_missing=10759 fx_rate_missing=9
+[mart] wrote output/mart/ml_training_table dt=2026-09-03
+
+ml mart summary for dt=2026-09-03
+  rows=26289 distinct_fid=26289
+  amount_usd_null=11601 (44.13%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1230 conversions=68
+
+staging summary for dt=2026-09-04
+table                   status          rows
+requests                loaded         22198
+impressions             loaded         31898
+clicks                  loaded          1546
+postbacks               loaded            84
+orders                  loaded         10857
+placement               loaded          1684
+site                    loaded          1659
+publisher               loaded            28
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1019
+campaign                loaded           289
+advertiser              loaded           160
+site_enrichment         loaded          1447
+campaign_enrichment     loaded           253
+TOTAL                                  73255
+[warehouse] dim_placement snapshot=2026-09-04 rows=1684
+[warehouse] dim_banner snapshot=2026-09-04 rows=1019
+
+warehouse summary for snapshot_date=2026-09-04
+table                   rows
+dim_placement           1684
+dim_banner              1019
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-04 null_request_id=10
+[quality] fact_request dt=2026-09-04 requests_with_null_placement_id=24
+[quality] fact_request dt=2026-09-04 requests_without_dim_placement=10
+[quality] fact_impression dt=2026-09-04 duplicate_fids=2431; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-04 rows_raw=31898 rows_deduped=24488
+[quality] fact_impression dt=2026-09-04 impressions_without_dim_banner=752
+[quality] fact_impression dt=2026-09-04 impressions_without_fact_request=9
+[quality] fact_impression dt=2026-09-04 impressions_without_click=23280
+[quality] fact_impression dt=2026-09-04 impressions_without_postback=24424
+
+fact summary for dt=2026-09-04
+  fact_request: rows=22188 distinct_request_id=22188 without_dim_placement=34
+  fact_impression: rows=24488 distinct_fid=24488 clicks=1208 conversions=64 revenue=1233.6399999999996
+  fact_impression orphans: without_dim_banner=752 without_fact_request=9 without_click=23280 without_postback=24424 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-04 rows=24488 request_missing=9 amount_missing=8809 currency_missing=9342 fx_rate_missing=5[Stage 18644:>              (0 + 3) / 3][Stage 18645:>              (0 + 3) / 3][Stage 18644:=====>         (1 + 2) / 3][Stage 18645:=====>         (1 + 2) / 3]26/12/11 20:37:51 WARN DAGScheduler: Broadcasting large task binary with size 1181.9 KiB
+                                                                                [Stage 18703:>              (0 + 3) / 3][Stage 18704:>              (0 + 3) / 3][Stage 18703:>              (0 + 3) / 3][Stage 18704:=====>         (1 + 2) / 3][Stage 18703:==========>    (2 + 1) / 3][Stage 18704:==========>    (2 + 1) / 3]                                                                                [Stage 20010:>                                                    (0 + 10) / 10][Stage 20010:=====================>                                (4 + 6) / 10]                                                                                [Stage 20100:>              (0 + 3) / 3][Stage 20101:>              (0 + 3) / 3][Stage 20100:=====>         (1 + 2) / 3][Stage 20101:>              (0 + 3) / 3][Stage 20100:==========>    (2 + 1) / 3][Stage 20101:==========>    (2 + 1) / 3]                                                                                [Stage 20174:>              (0 + 3) / 3][Stage 20175:>              (0 + 3) / 3][Stage 20174:=====>         (1 + 2) / 3][Stage 20175:=====>         (1 + 2) / 3][Stage 20174:==========>    (2 + 1) / 3][Stage 20175:==========>    (2 + 1) / 3]26/12/11 20:38:35 WARN DAGScheduler: Broadcasting large task binary with size 1181.9 KiB
+                                                                                [Stage 20244:>              (0 + 3) / 3][Stage 20245:>              (0 + 3) / 3][Stage 20244:=====>         (1 + 2) / 3][Stage 20245:>              (0 + 3) / 3][Stage 20245:====================================>                  (2 + 1) / 3]                                                                                [Stage 21549:>                                                    (0 + 10) / 10][Stage 21549:================>                                     (3 + 7) / 10]                                                                                [Stage 21639:>              (0 + 2) / 2][Stage 21640:>              (0 + 2) / 2][Stage 21639:=======>       (1 + 1) / 2][Stage 21640:=======>       (1 + 1) / 2]                                                                                [Stage 21715:>                                                      (0 + 2) / 2][Stage 21715:>              (0 + 2) / 2][Stage 21716:>              (0 + 2) / 2][Stage 21715:=======>       (1 + 1) / 2][Stage 21716:=======>       (1 + 1) / 2]26/12/11 20:39:22 WARN DAGScheduler: Broadcasting large task binary with size 1181.8 KiB
+                                                                                [Stage 21774:>              (0 + 2) / 2][Stage 21775:>              (0 + 2) / 2][Stage 21774:=======>       (1 + 1) / 2][Stage 21775:=======>       (1 + 1) / 2]                                                                                
+[mart] wrote output/mart/ml_training_table dt=2026-09-04
+
+ml mart summary for dt=2026-09-04
+  rows=24488 distinct_fid=24488
+  amount_usd_null=9598 (39.19%) device_type_null=0 device_type_unknown=9 (0.04%)
+  clicks=1208 conversions=64
+
+staging summary for dt=2026-09-05
+table                   status          rows
+requests                loaded         22088
+impressions             loaded         28535
+clicks                  loaded          1327
+postbacks               loaded            84
+orders                  loaded         11243
+placement               loaded          1688
+site                    loaded          1663
+publisher               loaded            28
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1019
+campaign                loaded           289
+advertiser              loaded           160
+site_enrichment         loaded          1447
+campaign_enrichment     loaded           253
+TOTAL                                  69957
+[warehouse] dim_placement snapshot=2026-09-05 rows=1688
+[warehouse] dim_banner snapshot=2026-09-05 rows=1019
+
+warehouse summary for snapshot_date=2026-09-05
+table                   rows
+dim_placement           1688
+dim_banner              1019
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-05 requests_with_null_placement_id=14
+[quality] fact_request dt=2026-09-05 requests_without_dim_placement=10
+[quality] fact_impression dt=2026-09-05 duplicate_fids=2065; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-05 rows_raw=28535 rows_deduped=23745
+[quality] fact_impression dt=2026-09-05 impressions_without_dim_banner=604
+[quality] fact_impression dt=2026-09-05 impressions_without_click=22597
+[quality] fact_impression dt=2026-09-05 impressions_without_postback=23676
+
+fact summary for dt=2026-09-05
+  fact_request: rows=22088 distinct_request_id=22088 without_dim_placement=24
+  fact_impression: rows=23745 distinct_fid=23745 clicks=1148 conversions=69 revenue=1600.0399999999997
+  fact_impression orphans: without_dim_banner=604 without_fact_request=0 without_click=22597 without_postback=23676 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-05 rows=23745 request_missing=0 amount_missing=8064 currency_missing=8665 fx_rate_missing=4
+[mart] wrote output/mart/ml_training_table dt=2026-09-05
+
+ml mart summary for dt=2026-09-05
+  rows=23745 distinct_fid=23745
+  amount_usd_null=8681 (36.56%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1148 conversions=69
+
+staging summary for dt=2026-09-06
+table                   status          rows
+requests                loaded         22490
+impressions             loaded         28710
+clicks                  loaded          1349
+postbacks               loaded            80
+orders                  loaded         11747
+placement               loaded          1691
+site                    loaded          1666
+publisher               loaded            28
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1019
+campaign                loaded           289
+advertiser              loaded           160
+site_enrichment         loaded          1448
+campaign_enrichment     loaded           255
+TOTAL                                  71065
+[warehouse] dim_placement snapshot=2026-09-06 rows=1691
+[warehouse] dim_banner snapshot=2026-09-06 rows=1019
+
+warehouse summary for snapshot_date=2026-09-06
+table                   rows
+dim_placement           1691
+dim_banner              1019
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-06 requests_with_null_placement_id=22
+[quality] fact_request dt=2026-09-06 requests_without_dim_placement=5
+[quality] fact_impression dt=2026-09-06 duplicate_fids=1867; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-06 rows_raw=28710 rows_deduped=24038
+[quality] fact_impression dt=2026-09-06 impressions_without_dim_banner=587
+[quality] fact_impression dt=2026-09-06 impressions_without_click=22974
+[quality] fact_impression dt=2026-09-06 impressions_without_postback=23971
+
+fact summary for dt=2026-09-06
+  fact_request: rows=22490 distinct_request_id=22490 without_dim_placement=27
+  fact_impression: rows=24038 distinct_fid=24038 clicks=1064 conversions=67 revenue=1519.4399999999994
+  fact_impression orphans: without_dim_banner=587 without_fact_request=0 without_click=22974 without_postback=23971 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-06 rows=24038 request_missing=0 amount_missing=8537 currency_missing=8993 fx_rate_missing=0
+[mart] wrote output/mart/ml_training_table dt=2026-09-06
+
+ml mart summary for dt=2026-09-06
+  rows=24038 distinct_fid=24038
+  amount_usd_null=9007 (37.47%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1064 conversions=67
+
+staging summary for dt=2026-09-07
+table                   status          rows
+requests                loaded         21568
+impressions             loaded         28307
+clicks                  loaded          1437
+postbacks               loaded            75
+orders                  loaded         11680
+placement               loaded          1694
+site                    loaded          1669
+publisher               loaded            28
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1025
+campaign                loaded           291
+advertiser              loaded           162
+site_enrichment         loaded          1450
+campaign_enrichment     loaded           255
+TOTAL                                  69774
+[warehouse] dim_placement snapshot=2026-09-07 rows=1694
+[warehouse] dim_banner snapshot=2026-09-07 rows=1025
+
+warehouse summary for snapshot_date=2026-09-07
+table                   rows
+dim_placement           1694
+dim_banner              1025
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-07 requests_with_null_placement_id=22
+[quality] fact_request dt=2026-09-07 requests_without_dim_placement=9
+[quality] fact_impression dt=2026-09-07 duplicate_fids=1945; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-07 rows_raw=28307 rows_deduped=24001[Stage 23133:>                                                    (0 + 10) / 10][Stage 23137:>                                                      (0 + 1) / 1]                                                                                [Stage 23223:>              (0 + 2) / 2][Stage 23224:>              (0 + 2) / 2][Stage 23223:=======>       (1 + 1) / 2][Stage 23224:>              (0 + 2) / 2][Stage 23223:=======>       (1 + 1) / 2][Stage 23224:=======>       (1 + 1) / 2]                                                                                [Stage 23297:>                                                      (0 + 2) / 2][Stage 23297:>              (0 + 2) / 2][Stage 23298:>              (0 + 2) / 2][Stage 23297:=======>       (1 + 1) / 2][Stage 23298:=======>       (1 + 1) / 2]26/12/11 20:40:11 WARN DAGScheduler: Broadcasting large task binary with size 1181.8 KiB
+                                                                                [Stage 23356:>                                                      (0 + 2) / 2][Stage 23356:>              (0 + 2) / 2][Stage 23357:>              (0 + 2) / 2][Stage 23356:=======>       (1 + 1) / 2][Stage 23357:=======>       (1 + 1) / 2]                                                                                [Stage 24799:>                                                    (0 + 10) / 10][Stage 24799:================>                                     (3 + 7) / 10][Stage 24803:===========================>                           (1 + 1) / 2]                                                                                [Stage 24889:>              (0 + 3) / 3][Stage 24890:>              (0 + 3) / 3][Stage 24889:=====>         (1 + 2) / 3][Stage 24890:=====>         (1 + 2) / 3][Stage 24889:==========>    (2 + 1) / 3][Stage 24890:==========>    (2 + 1) / 3]                                                                                [Stage 24963:>              (0 + 3) / 3][Stage 24964:>              (0 + 3) / 3][Stage 24963:=====>         (1 + 2) / 3][Stage 24964:=====>         (1 + 2) / 3][Stage 24963:==========>    (2 + 1) / 3][Stage 24964:==========>    (2 + 1) / 3]26/12/11 20:41:00 WARN DAGScheduler: Broadcasting large task binary with size 1182.0 KiB
+                                                                                [Stage 25022:>              (0 + 3) / 3][Stage 25023:>              (0 + 3) / 3][Stage 25022:==========>    (2 + 1) / 3][Stage 25023:==========>    (2 + 1) / 3]                                                                                [Stage 26334:>                                                    (0 + 10) / 10]                                                                                [Stage 26424:>              (0 + 3) / 3][Stage 26425:>              (0 + 3) / 3][Stage 26424:=====>         (1 + 2) / 3][Stage 26425:=====>         (1 + 2) / 3][Stage 26424:==========>    (2 + 1) / 3][Stage 26425:==========>    (2 + 1) / 3]                                                                                [Stage 26498:>              (0 + 3) / 3][Stage 26499:>              (0 + 3) / 3][Stage 26498:==========>    (2 + 1) / 3][Stage 26499:==========>    (2 + 1) / 3]26/12/11 20:41:44 WARN DAGScheduler: Broadcasting large task binary with size 1182.0 KiB
+                                                                                [Stage 26557:>              (0 + 3) / 3][Stage 26558:>              (0 + 3) / 3][Stage 26557:==========>    (2 + 1) / 3][Stage 26558:==========>    (2 + 1) / 3]                                                                                
+[quality] fact_impression dt=2026-09-07 impressions_without_dim_banner=727
+[quality] fact_impression dt=2026-09-07 impressions_without_click=22839
+[quality] fact_impression dt=2026-09-07 impressions_without_postback=23937
+
+fact summary for dt=2026-09-07
+  fact_request: rows=21568 distinct_request_id=21568 without_dim_placement=31
+  fact_impression: rows=24001 distinct_fid=24001 clicks=1162 conversions=64 revenue=1507.8000000000002
+  fact_impression orphans: without_dim_banner=727 without_fact_request=0 without_click=22839 without_postback=23937 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-07 rows=24001 request_missing=0 amount_missing=9877 currency_missing=9820 fx_rate_missing=11
+[mart] wrote output/mart/ml_training_table dt=2026-09-07
+
+ml mart summary for dt=2026-09-07
+  rows=24001 distinct_fid=24001
+  amount_usd_null=10449 (43.54%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1162 conversions=64
+
+staging summary for dt=2026-09-08
+table                   status          rows
+requests                loaded         24931
+impressions             loaded         31055
+clicks                  loaded          1442
+postbacks               loaded            90
+orders                  loaded         10910
+placement               loaded          1696
+site                    loaded          1671
+publisher               loaded            28
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1035
+campaign                loaded           293
+advertiser              loaded           164
+site_enrichment         loaded          1452
+campaign_enrichment     loaded           257
+TOTAL                                  75157
+[warehouse] dim_placement snapshot=2026-09-08 rows=1696
+[warehouse] dim_banner snapshot=2026-09-08 rows=1035
+
+warehouse summary for snapshot_date=2026-09-08
+table                   rows
+dim_placement           1696
+dim_banner              1035
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-08 requests_with_null_placement_id=23
+[quality] fact_request dt=2026-09-08 requests_without_dim_placement=8
+[quality] fact_impression dt=2026-09-08 duplicate_fids=1852; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-08 rows_raw=31055 rows_deduped=27221
+[quality] fact_impression dt=2026-09-08 impressions_without_dim_banner=617
+[quality] fact_impression dt=2026-09-08 impressions_without_click=26030
+[quality] fact_impression dt=2026-09-08 impressions_without_postback=27147
+
+fact summary for dt=2026-09-08
+  fact_request: rows=24931 distinct_request_id=24931 without_dim_placement=31
+  fact_impression: rows=27221 distinct_fid=27221 clicks=1191 conversions=74 revenue=1584.8300000000002
+  fact_impression orphans: without_dim_banner=617 without_fact_request=0 without_click=26030 without_postback=27147 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-08 rows=27221 request_missing=0 amount_missing=11875 currency_missing=12110 fx_rate_missing=9
+[mart] wrote output/mart/ml_training_table dt=2026-09-08
+
+ml mart summary for dt=2026-09-08
+  rows=27221 distinct_fid=27221
+  amount_usd_null=12911 (47.43%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1191 conversions=74
+
+staging summary for dt=2026-09-09
+table                   status          rows
+requests                loaded         23229
+impressions             loaded         29541
+clicks                  loaded          1840
+postbacks               loaded            90
+orders                  loaded          9914
+placement               loaded          1701
+site                    loaded          1675
+publisher               loaded            29
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1040
+campaign                loaded           295
+advertiser              loaded           165
+site_enrichment         loaded          1452
+campaign_enrichment     loaded           259
+TOTAL                                  71363
+[warehouse] dim_placement snapshot=2026-09-09 rows=1701
+[warehouse] dim_banner snapshot=2026-09-09 rows=1040
+
+warehouse summary for snapshot_date=2026-09-09
+table                   rows
+dim_placement           1701
+dim_banner              1040
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-09 requests_with_null_placement_id=24
+[quality] fact_request dt=2026-09-09 requests_without_dim_placement=3
+[quality] fact_impression dt=2026-09-09 duplicate_fids=1526; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-09 rows_raw=29541 rows_deduped=25964
+[quality] fact_impression dt=2026-09-09 impressions_without_dim_banner=493
+[quality] fact_impression dt=2026-09-09 impressions_without_click=24778
+[quality] fact_impression dt=2026-09-09 impressions_without_postback=25888
+
+fact summary for dt=2026-09-09
+  fact_request: rows=23229 distinct_request_id=23229 without_dim_placement=27
+  fact_impression: rows=25964 distinct_fid=25964 clicks=1186 conversions=76 revenue=1724.81
+  fact_impression orphans: without_dim_banner=493 without_fact_request=0 without_click=24778 without_postback=25888 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-09 rows=25964 request_missing=0 amount_missing=9743 currency_missing=10206 fx_rate_missing=11
+[mart] wrote output/mart/ml_training_table dt=2026-09-09
+
+ml mart summary for dt=2026-09-09
+  rows=25964 distinct_fid=25964
+  amount_usd_null=10873 (41.88%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1186 conversions=76
+
+staging summary for dt=2026-09-10
+table                   status          rows
+requests                loaded         25821
+impressions             loaded         31509
+clicks                  loaded          2571
+postbacks               loaded            96
+orders                  loaded         10372
+placement               loaded          1702
+site                    loaded          1676
+publisher               loaded            29
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1051
+campaign                loaded           299
+advertiser              loaded           167
+site_enrichment         loaded          1455
+campaign_enrichment     loaded           262
+TOTAL                                  77143
+[warehouse] dim_placement snapshot=2026-09-10 rows=1702
+[warehouse] dim_banner snapshot=2026-09-10 rows=1051
+
+warehouse summary for snapshot_date=2026-09-10
+table                   rows
+dim_placement           1702
+dim_banner              1051
+snapshots currently in Delta:[Stage 27889:>                                                    (0 + 10) / 10]                                                                                [Stage 27979:>                                                      (0 + 3) / 3][Stage 27979:>              (0 + 3) / 3][Stage 27980:>              (0 + 3) / 3][Stage 27979:=====>         (1 + 2) / 3][Stage 27980:=====>         (1 + 2) / 3][Stage 27979:==========>    (2 + 1) / 3][Stage 27980:==========>    (2 + 1) / 3]                                                                                [Stage 28053:>                                                      (0 + 3) / 3][Stage 28053:>              (0 + 3) / 3][Stage 28054:>              (0 + 3) / 3][Stage 28053:>              (0 + 3) / 3][Stage 28054:=====>         (1 + 2) / 3][Stage 28053:=====>         (1 + 2) / 3][Stage 28054:=====>         (1 + 2) / 3][Stage 28053:==========>    (2 + 1) / 3][Stage 28054:==========>    (2 + 1) / 3][Stage 28053:====================================>                  (2 + 1) / 3]26/12/11 20:42:30 WARN DAGScheduler: Broadcasting large task binary with size 1182.3 KiB
+                                                                                [Stage 28112:>              (0 + 3) / 3][Stage 28113:>              (0 + 3) / 3][Stage 28112:=====>         (1 + 2) / 3][Stage 28113:=====>         (1 + 2) / 3][Stage 28112:==========>    (2 + 1) / 3][Stage 28113:==========>    (2 + 1) / 3]                                                                                [Stage 29418:>                                                    (0 + 10) / 10]                                                                                [Stage 29508:>              (0 + 3) / 3][Stage 29509:>              (0 + 3) / 3][Stage 29508:=====>         (1 + 2) / 3][Stage 29509:=====>         (1 + 2) / 3][Stage 29508:==========>    (2 + 1) / 3][Stage 29509:==========>    (2 + 1) / 3]                                                                                [Stage 29582:>              (0 + 3) / 3][Stage 29583:>              (0 + 3) / 3][Stage 29582:=====>         (1 + 2) / 3][Stage 29583:=====>         (1 + 2) / 3][Stage 29582:==========>    (2 + 1) / 3][Stage 29583:==========>    (2 + 1) / 3]26/12/11 20:43:15 WARN DAGScheduler: Broadcasting large task binary with size 1182.2 KiB
+                                                                                [Stage 29641:>              (0 + 3) / 3][Stage 29642:>              (0 + 3) / 3][Stage 29641:=====>         (1 + 2) / 3][Stage 29642:=====>         (1 + 2) / 3][Stage 29641:==========>    (2 + 1) / 3][Stage 29642:=====>         (1 + 2) / 3][Stage 29641:==========>    (2 + 1) / 3][Stage 29642:==========>    (2 + 1) / 3]                                                                                [Stage 30943:>                                                    (0 + 10) / 10]                                                                                
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-10 requests_with_null_placement_id=25
+[quality] fact_request dt=2026-09-10 requests_without_dim_placement=5
+[quality] fact_impression dt=2026-09-10 duplicate_fids=1568; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-10 rows_raw=31509 rows_deduped=28132
+[quality] fact_impression dt=2026-09-10 impressions_without_dim_banner=483
+[quality] fact_impression dt=2026-09-10 impressions_without_click=26848
+[quality] fact_impression dt=2026-09-10 impressions_without_postback=28050
+
+fact summary for dt=2026-09-10
+  fact_request: rows=25821 distinct_request_id=25821 without_dim_placement=30
+  fact_impression: rows=28132 distinct_fid=28132 clicks=1284 conversions=82 revenue=1986.5199999999988
+  fact_impression orphans: without_dim_banner=483 without_fact_request=0 without_click=26848 without_postback=28050 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-10 rows=28132 request_missing=0 amount_missing=10863 currency_missing=10865 fx_rate_missing=21
+[mart] wrote output/mart/ml_training_table dt=2026-09-10
+
+ml mart summary for dt=2026-09-10
+  rows=28132 distinct_fid=28132
+  amount_usd_null=11886 (42.25%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1284 conversions=82
+
+staging summary for dt=2026-09-11
+table                   status          rows
+requests                loaded         25720
+impressions             loaded         31869
+clicks                  loaded          2704
+postbacks               loaded            87
+orders                  loaded         11027
+placement               loaded          1708
+site                    loaded          1677
+publisher               loaded            30
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1060
+campaign                loaded           301
+advertiser              loaded           168
+site_enrichment         loaded          1455
+campaign_enrichment     loaded           265
+TOTAL                                  78204
+[warehouse] dim_placement snapshot=2026-09-11 rows=1708
+[warehouse] dim_banner snapshot=2026-09-11 rows=1060
+
+warehouse summary for snapshot_date=2026-09-11
+table                   rows
+dim_placement           1708
+dim_banner              1060
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-11 requests_with_null_placement_id=29
+[quality] fact_request dt=2026-09-11 requests_without_dim_placement=8
+[quality] fact_impression dt=2026-09-11 duplicate_fids=1625; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-11 rows_raw=31869 rows_deduped=28446
+[quality] fact_impression dt=2026-09-11 impressions_without_dim_banner=373
+[quality] fact_impression dt=2026-09-11 impressions_without_click=27017
+[quality] fact_impression dt=2026-09-11 impressions_without_postback=28372
+
+fact summary for dt=2026-09-11
+  fact_request: rows=25720 distinct_request_id=25720 without_dim_placement=37
+  fact_impression: rows=28446 distinct_fid=28446 clicks=1429 conversions=74 revenue=1862.199999999999
+  fact_impression orphans: without_dim_banner=373 without_fact_request=0 without_click=27017 without_postback=28372 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-11 rows=28446 request_missing=0 amount_missing=10022 currency_missing=9894 fx_rate_missing=21
+[mart] wrote output/mart/ml_training_table dt=2026-09-11
+
+ml mart summary for dt=2026-09-11
+  rows=28446 distinct_fid=28446
+  amount_usd_null=10975 (38.58%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1429 conversions=74
+
+staging summary for dt=2026-09-12
+table                   status          rows
+requests                loaded         22664
+impressions             loaded         28693
+clicks                  loaded          2737
+postbacks               loaded            82
+orders                  loaded         10307
+placement               loaded          1711
+site                    loaded          1679
+publisher               loaded            30
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1060
+campaign                loaded           301
+advertiser              loaded           168
+site_enrichment         loaded          1457
+campaign_enrichment     loaded           267
+TOTAL                                  71289
+[quality] placement snapshot=2026-09-12 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-12 rows_raw=1711 rows_deduped=1710
+[warehouse] dim_placement snapshot=2026-09-12 rows=1710
+[warehouse] dim_banner snapshot=2026-09-12 rows=1060
+
+warehouse summary for snapshot_date=2026-09-12
+table                   rows
+dim_placement           1710
+dim_banner              1060
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-12 requests_with_null_placement_id=21
+[quality] fact_request dt=2026-09-12 requests_without_dim_placement=19
+[quality] fact_impression dt=2026-09-12 duplicate_fids=1673; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-12 rows_raw=28693 rows_deduped=24420
+[quality] fact_impression dt=2026-09-12 impressions_without_dim_banner=328
+[quality] fact_impression dt=2026-09-12 impressions_without_click=23166
+[quality] fact_impression dt=2026-09-12 impressions_without_postback=24350
+
+fact summary for dt=2026-09-12
+  fact_request: rows=22664 distinct_request_id=22664 without_dim_placement=40
+  fact_impression: rows=24420 distinct_fid=24420 clicks=1254 conversions=70 revenue=1305.869999999999
+  fact_impression orphans: without_dim_banner=328 without_fact_request=0 without_click=23166 without_postback=24350 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23[Stage 31033:>              (0 + 3) / 3][Stage 31034:>              (0 + 3) / 3][Stage 31033:=====>         (1 + 2) / 3][Stage 31034:=====>         (1 + 2) / 3][Stage 31033:==========>    (2 + 1) / 3][Stage 31034:==========>    (2 + 1) / 3]                                                                                [Stage 31107:>              (0 + 3) / 3][Stage 31108:>              (0 + 3) / 3][Stage 31107:=====>         (1 + 2) / 3][Stage 31108:=====>         (1 + 2) / 3][Stage 31107:==========>    (2 + 1) / 3][Stage 31108:==========>    (2 + 1) / 3]26/12/11 20:43:59 WARN DAGScheduler: Broadcasting large task binary with size 1182.2 KiB
+                                                                                [Stage 31166:>              (0 + 3) / 3][Stage 31167:>              (0 + 3) / 3][Stage 31166:=====>         (1 + 2) / 3][Stage 31167:>              (0 + 3) / 3][Stage 31166:=====>         (1 + 2) / 3][Stage 31167:=====>         (1 + 2) / 3]                                                                                [Stage 32463:================>                                     (3 + 7) / 10][Stage 32467:>                                                      (0 + 2) / 2]                                                                                [Stage 32553:>              (0 + 2) / 2][Stage 32554:>              (0 + 2) / 2][Stage 32553:=======>       (1 + 1) / 2][Stage 32554:=======>       (1 + 1) / 2][Stage 32554:===========================>                           (1 + 1) / 2]                                                                                [Stage 32627:>              (0 + 2) / 2][Stage 32628:>              (0 + 2) / 2][Stage 32627:=======>       (1 + 1) / 2][Stage 32628:=======>       (1 + 1) / 2][Stage 32627:===========================>                           (1 + 1) / 2]26/12/11 20:44:44 WARN DAGScheduler: Broadcasting large task binary with size 1182.0 KiB
+                                                                                [Stage 32686:>              (0 + 2) / 2][Stage 32687:>              (0 + 2) / 2][Stage 32686:=======>       (1 + 1) / 2][Stage 32687:=======>       (1 + 1) / 2]                                                                                [Stage 34000:>                                                    (0 + 10) / 10][Stage 34004:>                                                      (0 + 1) / 1]                                                                                [Stage 34103:>              (0 + 3) / 3][Stage 34104:>              (0 + 3) / 3][Stage 34103:==========>    (2 + 1) / 3][Stage 34104:==========>    (2 + 1) / 3]                                                                                [Stage 34177:>              (0 + 3) / 3][Stage 34178:>              (0 + 3) / 3][Stage 34177:==========>    (2 + 1) / 3][Stage 34178:==========>    (2 + 1) / 3]26/12/11 20:45:32 WARN DAGScheduler: Broadcasting large task binary with size 1182.2 KiB
+                                                                                [Stage 34236:>              (0 + 3) / 3][Stage 34237:>              (0 + 3) / 3][Stage 34236:==========>    (2 + 1) / 3][Stage 34237:==========>    (2 + 1) / 3]                                                                                
+[quality] ml_mart dt=2026-09-12 rows=24420 request_missing=0 amount_missing=9101 currency_missing=9278 fx_rate_missing=17
+[mart] wrote output/mart/ml_training_table dt=2026-09-12
+
+ml mart summary for dt=2026-09-12
+  rows=24420 distinct_fid=24420
+  amount_usd_null=9822 (40.22%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1254 conversions=70
+
+staging summary for dt=2026-09-13
+table                   status          rows
+requests                loaded         22020
+impressions             loaded         27686
+clicks                  loaded          2392
+postbacks               loaded            89
+orders                  loaded         10719
+placement               loaded          1711
+site                    loaded          1679
+publisher               loaded            30
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1060
+campaign                loaded           301
+advertiser              loaded           168
+site_enrichment         loaded          1457
+campaign_enrichment     loaded           267
+TOTAL                                  69712
+[quality] placement snapshot=2026-09-13 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-13 rows_raw=1711 rows_deduped=1710
+[warehouse] dim_placement snapshot=2026-09-13 rows=1710
+[warehouse] dim_banner snapshot=2026-09-13 rows=1060
+
+warehouse summary for snapshot_date=2026-09-13
+table                   rows
+dim_placement           1710
+dim_banner              1060
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-13 requests_with_null_placement_id=31
+[quality] fact_request dt=2026-09-13 requests_without_dim_placement=13
+[quality] fact_impression dt=2026-09-13 duplicate_fids=1690; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-13 rows_raw=27686 rows_deduped=23541
+[quality] fact_impression dt=2026-09-13 impressions_without_dim_banner=267
+[quality] fact_impression dt=2026-09-13 impressions_without_click=22347
+[quality] fact_impression dt=2026-09-13 impressions_without_postback=23463
+
+fact summary for dt=2026-09-13
+  fact_request: rows=22020 distinct_request_id=22020 without_dim_placement=44
+  fact_impression: rows=23541 distinct_fid=23541 clicks=1194 conversions=78 revenue=2490.6000000000017
+  fact_impression orphans: without_dim_banner=267 without_fact_request=0 without_click=22347 without_postback=23463 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-13 rows=23541 request_missing=0 amount_missing=9003 currency_missing=9138 fx_rate_missing=12
+[mart] wrote output/mart/ml_training_table dt=2026-09-13
+
+ml mart summary for dt=2026-09-13
+  rows=23541 distinct_fid=23541
+  amount_usd_null=9597 (40.77%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1194 conversions=78
+
+staging summary for dt=2026-09-14
+table                   status          rows
+requests                loaded         25483
+impressions             loaded         33863
+clicks                  loaded          2931
+postbacks               loaded            70
+orders                  loaded          9758
+placement               loaded          1712
+site                    loaded          1680
+publisher               loaded            30
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1065
+campaign                loaded           302
+advertiser              loaded           169
+site_enrichment         loaded          1457
+campaign_enrichment     loaded           267
+TOTAL                                  78920
+[quality] placement snapshot=2026-09-14 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-14 rows_raw=1712 rows_deduped=1711
+[warehouse] dim_placement snapshot=2026-09-14 rows=1711
+[warehouse] dim_banner snapshot=2026-09-14 rows=1065
+
+warehouse summary for snapshot_date=2026-09-14
+table                   rows
+dim_placement           1711
+dim_banner              1065
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-14 requests_with_null_placement_id=24
+[quality] fact_request dt=2026-09-14 requests_without_dim_placement=9
+[quality] fact_impression dt=2026-09-14 duplicate_fids=2137; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-14 rows_raw=33863 rows_deduped=28257
+[quality] fact_impression dt=2026-09-14 impressions_without_dim_banner=487
+[quality] fact_impression dt=2026-09-14 impressions_without_click=27097
+[quality] fact_impression dt=2026-09-14 impressions_without_postback=28198
+
+fact summary for dt=2026-09-14
+  fact_request: rows=25483 distinct_request_id=25483 without_dim_placement=33
+  fact_impression: rows=28257 distinct_fid=28257 clicks=1160 conversions=59 revenue=1119.9799999999989
+  fact_impression orphans: without_dim_banner=487 without_fact_request=0 without_click=27097 without_postback=28198 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-14 rows=28257 request_missing=0 amount_missing=11494 currency_missing=11070 fx_rate_missing=8
+[mart] wrote output/mart/ml_training_table dt=2026-09-14
+
+ml mart summary for dt=2026-09-14
+  rows=28257 distinct_fid=28257
+  amount_usd_null=12533 (44.35%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1160 conversions=59
+
+staging summary for dt=2026-09-15
+table                   status          rows
+requests                loaded         27254
+impressions             loaded         35548
+clicks                  loaded          2507
+postbacks               loaded            73
+orders                  loaded          9404
+placement               loaded          1718
+site                    loaded          1682
+publisher               loaded            31
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1076
+campaign                loaded           306
+advertiser              loaded           173
+site_enrichment         loaded          1458
+campaign_enrichment     loaded           270
+TOTAL                                  81633
+[quality] placement snapshot=2026-09-15 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-15 rows_raw=1718 rows_deduped=1717[Stage 35538:>                                                    (0 + 10) / 10]                                                                                [Stage 35628:>              (0 + 3) / 3][Stage 35629:>              (0 + 3) / 3][Stage 35628:=====>         (1 + 2) / 3][Stage 35629:=====>         (1 + 2) / 3][Stage 35628:==========>    (2 + 1) / 3][Stage 35629:=====>         (1 + 2) / 3][Stage 35628:==========>    (2 + 1) / 3][Stage 35629:==========>    (2 + 1) / 3][Stage 35629:====================================>                  (2 + 1) / 3]                                                                                [Stage 35702:>              (0 + 3) / 3][Stage 35703:>              (0 + 3) / 3][Stage 35702:=====>         (1 + 2) / 3][Stage 35703:=====>         (1 + 2) / 3][Stage 35702:==========>    (2 + 1) / 3][Stage 35703:==========>    (2 + 1) / 3]26/12/11 20:46:19 WARN DAGScheduler: Broadcasting large task binary with size 1182.3 KiB
+                                                                                [Stage 35772:>              (0 + 3) / 3][Stage 35773:>              (0 + 3) / 3][Stage 35772:=====>         (1 + 2) / 3][Stage 35773:>              (0 + 3) / 3][Stage 35772:=====>         (1 + 2) / 3][Stage 35773:=====>         (1 + 2) / 3][Stage 35772:==========>    (2 + 1) / 3][Stage 35773:==========>    (2 + 1) / 3]                                                                                [Stage 37071:>                                                    (0 + 10) / 10][Stage 37071:==========>                                           (2 + 8) / 10][Stage 37075:>                                                      (0 + 2) / 2]                                                                                [Stage 37161:>              (0 + 3) / 3][Stage 37162:>              (0 + 3) / 3][Stage 37161:=====>         (1 + 2) / 3][Stage 37162:>              (0 + 3) / 3][Stage 37161:==========>    (2 + 1) / 3][Stage 37162:==========>    (2 + 1) / 3][Stage 37162:====================================>                  (2 + 1) / 3]                                                                                [Stage 37237:>                                                      (0 + 3) / 3][Stage 37237:>              (0 + 3) / 3][Stage 37238:>              (0 + 3) / 3][Stage 37237:==========>    (2 + 1) / 3][Stage 37238:==========>    (2 + 1) / 3]26/12/11 20:47:07 WARN DAGScheduler: Broadcasting large task binary with size 1182.2 KiB
+                                                                                [Stage 37296:>              (0 + 3) / 3][Stage 37297:>              (0 + 3) / 3][Stage 37296:==========>    (2 + 1) / 3][Stage 37297:==========>    (2 + 1) / 3]                                                                                
+[warehouse] dim_placement snapshot=2026-09-15 rows=1717
+[warehouse] dim_banner snapshot=2026-09-15 rows=1076
+
+warehouse summary for snapshot_date=2026-09-15
+table                   rows
+dim_placement           1717
+dim_banner              1076
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-15 requests_with_null_placement_id=13
+[quality] fact_request dt=2026-09-15 requests_without_dim_placement=6
+[quality] fact_impression dt=2026-09-15 duplicate_fids=2432; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-15 rows_raw=35548 rows_deduped=29859
+[quality] fact_impression dt=2026-09-15 impressions_without_dim_banner=415
+[quality] fact_impression dt=2026-09-15 impressions_without_click=28692
+[quality] fact_impression dt=2026-09-15 impressions_without_postback=29795
+
+fact summary for dt=2026-09-15
+  fact_request: rows=27254 distinct_request_id=27254 without_dim_placement=19
+  fact_impression: rows=29859 distinct_fid=29859 clicks=1167 conversions=64 revenue=1404.9599999999991
+  fact_impression orphans: without_dim_banner=415 without_fact_request=0 without_click=28692 without_postback=29795 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-15 rows=29859 request_missing=0 amount_missing=13270 currency_missing=12089 fx_rate_missing=9
+[mart] wrote output/mart/ml_training_table dt=2026-09-15
+
+ml mart summary for dt=2026-09-15
+  rows=29859 distinct_fid=29859
+  amount_usd_null=14173 (47.47%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1167 conversions=64
+
+staging summary for dt=2026-09-16
+table                   status          rows
+requests                loaded         27475
+impressions             loaded         34282
+clicks                  loaded          2040
+postbacks               loaded            67
+orders                  loaded          9512
+placement               loaded          1722
+site                    loaded          1686
+publisher               loaded            31
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1094
+campaign                loaded           316
+advertiser              loaded           173
+site_enrichment         loaded          1458
+campaign_enrichment     loaded           272
+TOTAL                                  80261
+[quality] placement snapshot=2026-09-16 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-16 rows_raw=1722 rows_deduped=1721
+[warehouse] dim_placement snapshot=2026-09-16 rows=1721
+[warehouse] dim_banner snapshot=2026-09-16 rows=1094
+
+warehouse summary for snapshot_date=2026-09-16
+table                   rows
+dim_placement           1721
+dim_banner              1094
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-16=1721, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-16=1094, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-16 requests_with_null_placement_id=33
+[quality] fact_request dt=2026-09-16 requests_without_dim_placement=10
+[quality] fact_impression dt=2026-09-16 duplicate_fids=1869; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-16 rows_raw=34282 rows_deduped=29630
+[quality] fact_impression dt=2026-09-16 impressions_without_dim_banner=289
+[quality] fact_impression dt=2026-09-16 impressions_without_click=28552
+[quality] fact_impression dt=2026-09-16 impressions_without_postback=29565
+
+fact summary for dt=2026-09-16
+  fact_request: rows=27475 distinct_request_id=27475 without_dim_placement=43
+  fact_impression: rows=29630 distinct_fid=29630 clicks=1078 conversions=65 revenue=1494.4299999999987
+  fact_impression orphans: without_dim_banner=289 without_fact_request=0 without_click=28552 without_postback=29565 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-16 rows=29630 request_missing=0 amount_missing=12435 currency_missing=9986 fx_rate_missing=13
+[mart] wrote output/mart/ml_training_table dt=2026-09-16
+
+ml mart summary for dt=2026-09-16
+  rows=29630 distinct_fid=29630
+  amount_usd_null=13215 (44.60%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1078 conversions=65
+
+staging summary for dt=2026-09-17
+table                   status          rows
+requests                loaded         39124
+impressions             loaded         43800
+clicks                  loaded          2022
+postbacks               loaded            78
+orders                  loaded          9667
+placement               loaded          1722
+site                    loaded          1686
+publisher               loaded            31
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1101
+campaign                loaded           316
+advertiser              loaded           173
+site_enrichment         loaded          1458
+campaign_enrichment     loaded           282
+TOTAL                                 101593
+[quality] placement snapshot=2026-09-17 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-17 rows_raw=1722 rows_deduped=1721
+[warehouse] dim_placement snapshot=2026-09-17 rows=1721
+[warehouse] dim_banner snapshot=2026-09-17 rows=1101
+
+warehouse summary for snapshot_date=2026-09-17
+table                   rows
+dim_placement           1721
+dim_banner              1101
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-16=1721, 2026-09-17=1721, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-16=1094, 2026-09-17=1101, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344[Stage 38373:>                                                      (0 + 1) / 1]                                                                                [Stage 38655:>                                                    (0 + 10) / 10][Stage 38655:=====================>                                (4 + 6) / 10][Stage 38659:>                                                      (0 + 2) / 2]                                                                                [Stage 38745:>              (0 + 4) / 4][Stage 38746:>              (0 + 4) / 4][Stage 38745:===>           (1 + 3) / 4][Stage 38746:>              (0 + 4) / 4][Stage 38745:===========>   (3 + 1) / 4][Stage 38746:=======>       (2 + 2) / 4][Stage 38746:===========================>                           (2 + 2) / 4][Stage 38746:=========================================>             (3 + 1) / 4]                                                                                [Stage 38819:>              (0 + 4) / 4][Stage 38820:>              (0 + 4) / 4][Stage 38819:===>           (1 + 3) / 4][Stage 38820:===>           (1 + 3) / 4][Stage 38819:=========================================>             (3 + 1) / 4]26/12/11 20:47:59 WARN DAGScheduler: Broadcasting large task binary with size 1182.5 KiB
+                                                                                [Stage 38878:>                                                      (0 + 4) / 4][Stage 38878:>              (0 + 4) / 4][Stage 38879:>              (0 + 4) / 4][Stage 38878:===>           (1 + 3) / 4][Stage 38879:===>           (1 + 3) / 4][Stage 38878:===========>   (3 + 1) / 4][Stage 38879:===========>   (3 + 1) / 4]                                                                                [Stage 40046:>                                                      (0 + 1) / 1]                                                                                [Stage 40321:>                                                    (0 + 10) / 10][Stage 40321:==========>                                           (2 + 8) / 10][Stage 40325:>                                                      (0 + 2) / 2]                                                                                [Stage 40418:>              (0 + 4) / 4][Stage 40419:>              (0 + 4) / 4][Stage 40418:===>           (1 + 3) / 4][Stage 40419:=======>       (2 + 2) / 4][Stage 40418:===========>   (3 + 1) / 4][Stage 40419:===========>   (3 + 1) / 4]                                                                                [Stage 40503:>              (0 + 4) / 4][Stage 40504:>              (0 + 4) / 4][Stage 40503:===>           (1 + 3) / 4][Stage 40504:===>           (1 + 3) / 4][Stage 40503:===========>   (3 + 1) / 4][Stage 40504:===========>   (3 + 1) / 4][Stage 40504:=========================================>             (3 + 1) / 4]26/12/11 20:48:54 WARN DAGScheduler: Broadcasting large task binary with size 1239.6 KiB
+                                                                                [Stage 40571:>              (0 + 4) / 4][Stage 40572:>              (0 + 4) / 4][Stage 40571:=======>       (2 + 2) / 4][Stage 40572:===>           (1 + 3) / 4][Stage 40571:===========>   (3 + 1) / 4][Stage 40572:===========>   (3 + 1) / 4]                                                                                [Stage 41889:>                                                    (0 + 10) / 10][Stage 41889:=====================>                                (4 + 6) / 10][Stage 41893:>                                                      (0 + 2) / 2]                                                                                
+[quality] fact_request dt=2026-09-17 requests_with_null_placement_id=37
+[quality] fact_request dt=2026-09-17 requests_without_dim_placement=7
+[quality] fact_impression dt=2026-09-17 duplicate_fids=2213; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-17 rows_raw=43800 rows_deduped=38965
+[quality] fact_impression dt=2026-09-17 impressions_without_dim_banner=357
+[quality] fact_impression dt=2026-09-17 impressions_without_fact_request=1
+[quality] fact_impression dt=2026-09-17 impressions_without_click=37815
+[quality] fact_impression dt=2026-09-17 impressions_without_postback=38897
+
+fact summary for dt=2026-09-17
+  fact_request: rows=39124 distinct_request_id=39124 without_dim_placement=44
+  fact_impression: rows=38965 distinct_fid=38965 clicks=1150 conversions=68 revenue=1215.1799999999992
+  fact_impression orphans: without_dim_banner=357 without_fact_request=1 without_click=37815 without_postback=38897 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-17 rows=38965 request_missing=1 amount_missing=22589 currency_missing=11396 fx_rate_missing=14
+[mart] wrote output/mart/ml_training_table dt=2026-09-17
+
+ml mart summary for dt=2026-09-17
+  rows=38965 distinct_fid=38965
+  amount_usd_null=23280 (59.75%) device_type_null=0 device_type_unknown=1 (0.00%)
+  clicks=1150 conversions=68
+
+staging summary for dt=2026-09-18
+table                   status          rows
+requests                loaded         42487
+impressions             loaded         47929
+clicks                  loaded          1783
+postbacks               loaded            77
+orders                  loaded         15905
+placement               loaded          1725
+site                    loaded          1689
+publisher               loaded            31
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1101
+campaign                loaded           316
+advertiser              loaded           173
+site_enrichment         loaded          1458
+campaign_enrichment     loaded           282
+TOTAL                                 115089
+[quality] placement snapshot=2026-09-18 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-18 rows_raw=1725 rows_deduped=1724
+[warehouse] dim_placement snapshot=2026-09-18 rows=1724
+[warehouse] dim_banner snapshot=2026-09-18 rows=1101
+
+warehouse summary for snapshot_date=2026-09-18
+table                   rows
+dim_placement           1724
+dim_banner              1101
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-16=1721, 2026-09-17=1721, 2026-09-18=1724, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-16=1094, 2026-09-17=1101, 2026-09-18=1101, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-18 requests_with_null_placement_id=46
+[quality] fact_request dt=2026-09-18 requests_without_dim_placement=6
+[quality] fact_impression dt=2026-09-18 duplicate_fids=2260; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-18 rows_raw=47929 rows_deduped=42935
+[quality] fact_impression dt=2026-09-18 impressions_without_dim_banner=289
+[quality] fact_impression dt=2026-09-18 impressions_without_click=41969
+[quality] fact_impression dt=2026-09-18 impressions_without_postback=42875
+
+fact summary for dt=2026-09-18
+  fact_request: rows=42487 distinct_request_id=42487 without_dim_placement=52
+  fact_impression: rows=42935 distinct_fid=42935 clicks=966 conversions=60 revenue=1131.989999999999
+  fact_impression orphans: without_dim_banner=289 without_fact_request=0 without_click=41969 without_postback=42875 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-18 rows=42935 request_missing=0 amount_missing=21979 currency_missing=10746 fx_rate_missing=3
+[mart] wrote output/mart/ml_training_table dt=2026-09-18
+
+ml mart summary for dt=2026-09-18
+  rows=42935 distinct_fid=42935
+  amount_usd_null=22700 (52.87%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=966 conversions=60
+
+staging summary for dt=2026-09-19
+table                   status          rows
+requests                loaded         40299
+impressions             loaded         47478
+clicks                  loaded          2476
+postbacks               loaded            73
+orders                  loaded         25764
+placement               loaded          1726
+site                    loaded          1690
+publisher               loaded            31
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1101
+campaign                loaded           316
+advertiser              loaded           173
+site_enrichment         loaded          1458
+campaign_enrichment     loaded           282
+TOTAL                                 123000
+[quality] placement snapshot=2026-09-19 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-19 rows_raw=1726 rows_deduped=1725
+[warehouse] dim_placement snapshot=2026-09-19 rows=1725
+[warehouse] dim_banner snapshot=2026-09-19 rows=1101
+
+warehouse summary for snapshot_date=2026-09-19
+table                   rows
+dim_placement           1725
+dim_banner              1101
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-16=1721, 2026-09-17=1721, 2026-09-18=1724, 2026-09-19=1725, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-16=1094, 2026-09-17=1101, 2026-09-18=1101, 2026-09-19=1101, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-19 requests_with_null_placement_id=42
+[quality] fact_request dt=2026-09-19 requests_without_dim_placement=6
+[quality] fact_impression dt=2026-09-19 duplicate_fids=2261; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-19 rows_raw=47478 rows_deduped=41592
+[quality] fact_impression dt=2026-09-19 impressions_without_dim_banner=305
+[quality] fact_impression dt=2026-09-19 impressions_without_fact_request=1
+[quality] fact_impression dt=2026-09-19 impressions_without_click=40528
+[quality] fact_impression dt=2026-09-19 impressions_without_postback=41531
+
+fact summary for dt=2026-09-19
+  fact_request: rows=40299 distinct_request_id=40299 without_dim_placement=48
+  fact_impression: rows=41592 distinct_fid=41592 clicks=1064 conversions=61 revenue=1103.099999999999
+  fact_impression orphans: without_dim_banner=305 without_fact_request=1 without_click=40528 without_postback=41531 invalid_fid=0[Stage 41986:>              (0 + 4) / 4][Stage 41987:>              (0 + 4) / 4][Stage 41986:===>           (1 + 3) / 4][Stage 41987:===>           (1 + 3) / 4][Stage 41986:===========>   (3 + 1) / 4][Stage 41987:===========>   (3 + 1) / 4]                                                                                [Stage 42071:>              (0 + 4) / 4][Stage 42072:>              (0 + 4) / 4][Stage 42071:===>           (1 + 3) / 4][Stage 42072:>              (0 + 4) / 4][Stage 42071:=======>       (2 + 2) / 4][Stage 42072:===>           (1 + 3) / 4][Stage 42071:===========>   (3 + 1) / 4][Stage 42072:===========>   (3 + 1) / 4]26/12/11 20:49:44 WARN DAGScheduler: Broadcasting large task binary with size 1239.7 KiB
+                                                                                [Stage 42139:>              (0 + 4) / 4][Stage 42140:>              (0 + 4) / 4][Stage 42139:===>           (1 + 3) / 4][Stage 42140:===>           (1 + 3) / 4][Stage 42139:===========>   (3 + 1) / 4][Stage 42140:===========>   (3 + 1) / 4]                                                                                [Stage 43202:>                                                      (0 + 1) / 1]                                                                                [Stage 43478:>                                                    (0 + 10) / 10][Stage 43478:================>                                     (3 + 7) / 10][Stage 43478:=====================>                                (4 + 6) / 10][Stage 43482:>                                                      (0 + 2) / 2][Stage 43482:===========================>                           (1 + 1) / 2]                                                                                [Stage 43575:>              (0 + 4) / 4][Stage 43576:>              (0 + 4) / 4][Stage 43575:=======>       (2 + 2) / 4][Stage 43576:=======>       (2 + 2) / 4][Stage 43575:===========>   (3 + 1) / 4][Stage 43576:===========>   (3 + 1) / 4]                                                                                [Stage 43660:>              (0 + 4) / 4][Stage 43661:>              (0 + 4) / 4][Stage 43660:=======>       (2 + 2) / 4][Stage 43661:=======>       (2 + 2) / 4][Stage 43660:===========>   (3 + 1) / 4][Stage 43661:===========>   (3 + 1) / 4]26/12/11 20:50:38 WARN DAGScheduler: Broadcasting large task binary with size 1239.7 KiB
+                                                                                [Stage 43728:>              (0 + 4) / 4][Stage 43729:>              (0 + 4) / 4][Stage 43728:===>           (1 + 3) / 4][Stage 43729:===>           (1 + 3) / 4][Stage 43728:===========>   (3 + 1) / 4][Stage 43729:=======>       (2 + 2) / 4][Stage 43729:=========================================>             (3 + 1) / 4]                                                                                [Stage 43770:>                                                      (0 + 1) / 1]                                                                                [Stage 44765:>                                                      (0 + 1) / 1]                                                                                [Stage 45041:>                                                    (0 + 10) / 10][Stage 45041:=====================>                                (4 + 6) / 10][Stage 45045:>                                                      (0 + 3) / 3][Stage 45045:==================>                                    (1 + 2) / 3][Stage 45045:====================================>                  (2 + 1) / 3]                                                                                [Stage 45138:>              (0 + 5) / 5][Stage 45139:>              (0 + 5) / 5][Stage 45138:===>           (1 + 4) / 5][Stage 45139:===>           (1 + 4) / 5][Stage 45138:=========>     (3 + 2) / 5][Stage 45139:=========>     (3 + 2) / 5][Stage 45139:=================================>                     (3 + 2) / 5]                                                                                [Stage 45223:>              (0 + 5) / 5][Stage 45224:>              (0 + 5) / 5][Stage 45223:======>        (2 + 3) / 5][Stage 45224:===>           (1 + 4) / 5][Stage 45223:============>  (4 + 1) / 5][Stage 45224:======>        (2 + 3) / 5]26/12/11 20:51:33 WARN DAGScheduler: Broadcasting large task binary with size 1239.8 KiB
+                                                                                [Stage 45291:>              (0 + 5) / 5][Stage 45292:>              (0 + 5) / 5][Stage 45291:======>        (2 + 3) / 5][Stage 45292:======>        (2 + 3) / 5]                                                                                [Stage 45333:>                                                      (0 + 1) / 1]                                                                                
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-19 rows=41592 request_missing=1 amount_missing=11208 currency_missing=10459 fx_rate_missing=9
+[mart] wrote output/mart/ml_training_table dt=2026-09-19
+
+ml mart summary for dt=2026-09-19
+  rows=41592 distinct_fid=41592
+  amount_usd_null=11775 (28.31%) device_type_null=0 device_type_unknown=1 (0.00%)
+  clicks=1064 conversions=61
+
+staging summary for dt=2026-09-20
+table                   status          rows
+requests                loaded         50124
+impressions             loaded         57754
+clicks                  loaded          2602
+postbacks               loaded            59
+orders                  loaded         33906
+placement               loaded          1727
+site                    loaded          1691
+publisher               loaded            31
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1101
+campaign                loaded           316
+advertiser              loaded           173
+site_enrichment         loaded          1458
+campaign_enrichment     loaded           282
+TOTAL                                 151357
+[quality] placement snapshot=2026-09-20 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-20 rows_raw=1727 rows_deduped=1726
+[warehouse] dim_placement snapshot=2026-09-20 rows=1726
+[warehouse] dim_banner snapshot=2026-09-20 rows=1101
+
+warehouse summary for snapshot_date=2026-09-20
+table                   rows
+dim_placement           1726
+dim_banner              1101
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-16=1721, 2026-09-17=1721, 2026-09-18=1724, 2026-09-19=1725, 2026-09-20=1726, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-16=1094, 2026-09-17=1101, 2026-09-18=1101, 2026-09-19=1101, 2026-09-20=1101, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-20 requests_with_null_placement_id=47
+[quality] fact_request dt=2026-09-20 requests_without_dim_placement=9
+[quality] fact_impression dt=2026-09-20 duplicate_fids=2618; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-20 rows_raw=57754 rows_deduped=50574
+[quality] fact_impression dt=2026-09-20 impressions_without_dim_banner=245
+[quality] fact_impression dt=2026-09-20 impressions_without_click=49524
+[quality] fact_impression dt=2026-09-20 impressions_without_postback=50520
+
+fact summary for dt=2026-09-20
+  fact_request: rows=50124 distinct_request_id=50124 without_dim_placement=56
+  fact_impression: rows=50574 distinct_fid=50574 clicks=1050 conversions=54 revenue=1210.429999999999
+  fact_impression orphans: without_dim_banner=245 without_fact_request=0 without_click=49524 without_postback=50520 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-20 rows=50574 request_missing=0 amount_missing=11947 currency_missing=10626 fx_rate_missing=0
+[mart] wrote output/mart/ml_training_table dt=2026-09-20
+
+ml mart summary for dt=2026-09-20
+  rows=50574 distinct_fid=50574
+  amount_usd_null=12295 (24.31%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1050 conversions=54
+
+staging summary for dt=2026-09-21
+table                   status          rows
+requests                loaded         45099
+impressions             loaded         52739
+clicks                  loaded          2334
+postbacks               loaded            79
+orders                  loaded         27620
+placement               loaded          1727
+site                    loaded          1691
+publisher               loaded            31
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1116
+campaign                loaded           320
+advertiser              loaded           176
+site_enrichment         loaded          1458
+campaign_enrichment     loaded           282
+TOTAL                                 134805
+[quality] placement snapshot=2026-09-21 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-21 rows_raw=1727 rows_deduped=1726
+[warehouse] dim_placement snapshot=2026-09-21 rows=1726
+[warehouse] dim_banner snapshot=2026-09-21 rows=1116
+
+warehouse summary for snapshot_date=2026-09-21
+table                   rows
+dim_placement           1726
+dim_banner              1116
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-16=1721, 2026-09-17=1721, 2026-09-18=1724, 2026-09-19=1725, 2026-09-20=1726, 2026-09-21=1726, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-16=1094, 2026-09-17=1101, 2026-09-18=1101, 2026-09-19=1101, 2026-09-20=1101, 2026-09-21=1116, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-21 requests_with_null_placement_id=48
+[quality] fact_request dt=2026-09-21 requests_without_dim_placement=2
+[quality] fact_impression dt=2026-09-21 duplicate_fids=2440; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-21 rows_raw=52739 rows_deduped=47109
+[quality] fact_impression dt=2026-09-21 impressions_without_dim_banner=200
+[quality] fact_impression dt=2026-09-21 impressions_without_fact_request=1
+[quality] fact_impression dt=2026-09-21 impressions_without_click=45975
+[quality] fact_impression dt=2026-09-21 impressions_without_postback=47038
+
+fact summary for dt=2026-09-21
+  fact_request: rows=45099 distinct_request_id=45099 without_dim_placement=50
+  fact_impression: rows=47109 distinct_fid=47109 clicks=1134 conversions=71 revenue=1284.299999999999
+  fact_impression orphans: without_dim_banner=200 without_fact_request=1 without_click=45975 without_postback=47038 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-21 rows=47109 request_missing=1 amount_missing=11348 currency_missing=9853 fx_rate_missing=16
+[mart] wrote output/mart/ml_training_table dt=2026-09-21
+
+ml mart summary for dt=2026-09-21
+  rows=47109 distinct_fid=47109
+  amount_usd_null=11920 (25.30%) device_type_null=0 device_type_unknown=1 (0.00%)
+  clicks=1134 conversions=71
+
+staging summary for dt=2026-09-22
+table                   status          rows
+requests                loaded         44684
+impressions             loaded         51763
+clicks                  loaded          2307
+postbacks               loaded            67
+orders                  loaded         25221
+placement               loaded          1735
+[Stage 46328:>                                                      (0 + 1) / 1]                                                                                [Stage 46603:>                                                    (0 + 10) / 10][Stage 46607:==================>                                    (1 + 2) / 3]                                                                                [Stage 46700:>              (0 + 4) / 4][Stage 46701:>              (0 + 4) / 4][Stage 46700:===>           (1 + 3) / 4][Stage 46701:===>           (1 + 3) / 4][Stage 46700:===>           (1 + 3) / 4][Stage 46701:=======>       (2 + 2) / 4][Stage 46700:===========>   (3 + 1) / 4][Stage 46701:===========>   (3 + 1) / 4]                                                                                [Stage 46763:(30 + 3) / 33][Stage 46764:(8 + 9) / 17][Stage 46767:(0 + 10) / 10]                                                                                [Stage 46785:>              (0 + 4) / 4][Stage 46786:>              (0 + 4) / 4][Stage 46785:===>           (1 + 3) / 4][Stage 46786:>              (0 + 4) / 4][Stage 46785:===>           (1 + 3) / 4][Stage 46786:===>           (1 + 3) / 4][Stage 46785:===========>   (3 + 1) / 4][Stage 46786:===========>   (3 + 1) / 4]26/12/11 20:52:27 WARN DAGScheduler: Broadcasting large task binary with size 1239.6 KiB
+                                                                                [Stage 46853:>                                                      (0 + 4) / 4][Stage 46853:>              (0 + 4) / 4][Stage 46854:>              (0 + 4) / 4][Stage 46853:===>           (1 + 3) / 4][Stage 46854:>              (0 + 4) / 4][Stage 46853:=======>       (2 + 2) / 4][Stage 46854:===>           (1 + 3) / 4][Stage 46853:===========>   (3 + 1) / 4][Stage 46854:===========>   (3 + 1) / 4]                                                                                [Stage 47890:>                                                      (0 + 1) / 1]                                                                                [Stage 48166:>                                                    (0 + 10) / 10][Stage 48166:================>                                     (3 + 7) / 10][Stage 48170:>                                                      (0 + 2) / 2]                                                                                [Stage 48263:>              (0 + 4) / 4][Stage 48264:>              (0 + 4) / 4][Stage 48263:===>           (1 + 3) / 4][Stage 48264:===>           (1 + 3) / 4][Stage 48263:=======>       (2 + 2) / 4][Stage 48264:=======>       (2 + 2) / 4][Stage 48263:===========>   (3 + 1) / 4][Stage 48264:===========>   (3 + 1) / 4][Stage 48264:=========================================>             (3 + 1) / 4]                                                                                [Stage 48325:(25 + 7) / 32][Stage 48326:(2 + 15) / 17][Stage 48327:(3 + 10) / 17]                                                                                [Stage 48348:>              (0 + 4) / 4][Stage 48349:>              (0 + 4) / 4][Stage 48348:=======>       (2 + 2) / 4][Stage 48349:=======>       (2 + 2) / 4][Stage 48348:===========>   (3 + 1) / 4][Stage 48349:===========>   (3 + 1) / 4]26/12/11 20:53:20 WARN DAGScheduler: Broadcasting large task binary with size 1239.7 KiB
+                                                                                [Stage 48416:>              (0 + 4) / 4][Stage 48417:>              (0 + 4) / 4][Stage 48416:=======>       (2 + 2) / 4][Stage 48417:===>           (1 + 3) / 4][Stage 48416:===========>   (3 + 1) / 4][Stage 48417:=======>       (2 + 2) / 4][Stage 48416:===========>   (3 + 1) / 4][Stage 48417:===========>   (3 + 1) / 4]                                                                                site                    loaded          1695
+publisher               loaded            33
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1129
+campaign                loaded           323
+advertiser              loaded           179
+site_enrichment         loaded          1458
+campaign_enrichment     loaded           282
+TOTAL                                 131009
+[quality] placement snapshot=2026-09-22 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-22 rows_raw=1735 rows_deduped=1734
+[warehouse] dim_placement snapshot=2026-09-22 rows=1734
+[warehouse] dim_banner snapshot=2026-09-22 rows=1129
+
+warehouse summary for snapshot_date=2026-09-22
+table                   rows
+dim_placement           1734
+dim_banner              1129
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-16=1721, 2026-09-17=1721, 2026-09-18=1724, 2026-09-19=1725, 2026-09-20=1726, 2026-09-21=1726, 2026-09-22=1734, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-16=1094, 2026-09-17=1101, 2026-09-18=1101, 2026-09-19=1101, 2026-09-20=1101, 2026-09-21=1116, 2026-09-22=1129, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-22 requests_with_null_placement_id=58
+[quality] fact_request dt=2026-09-22 requests_without_dim_placement=7
+[quality] fact_impression dt=2026-09-22 duplicate_fids=2347; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-22 rows_raw=51763 rows_deduped=46117
+[quality] fact_impression dt=2026-09-22 impressions_without_dim_banner=226
+[quality] fact_impression dt=2026-09-22 impressions_without_click=45002
+[quality] fact_impression dt=2026-09-22 impressions_without_postback=46056
+
+fact summary for dt=2026-09-22
+  fact_request: rows=44684 distinct_request_id=44684 without_dim_placement=65
+  fact_impression: rows=46117 distinct_fid=46117 clicks=1115 conversions=61 revenue=1036.009999999999
+  fact_impression orphans: without_dim_banner=226 without_fact_request=0 without_click=45002 without_postback=46056 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-22 rows=46117 request_missing=0 amount_missing=12544 currency_missing=10935 fx_rate_missing=3
+[mart] wrote output/mart/ml_training_table dt=2026-09-22
+
+ml mart summary for dt=2026-09-22
+  rows=46117 distinct_fid=46117
+  amount_usd_null=13139 (28.49%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=1115 conversions=61
+
+staging summary for dt=2026-09-23
+table                   status          rows
+requests                loaded         44641
+impressions             loaded         52442
+clicks                  loaded          2424
+postbacks               loaded            61
+orders                  loaded         25060
+placement               loaded          1736
+site                    loaded          1696
+publisher               loaded            33
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1141
+campaign                loaded           327
+advertiser              loaded           180
+site_enrichment         loaded          1458
+campaign_enrichment     loaded           282
+TOTAL                                 131614
+[quality] placement snapshot=2026-09-23 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-23 rows_raw=1736 rows_deduped=1735
+[warehouse] dim_placement snapshot=2026-09-23 rows=1735
+[warehouse] dim_banner snapshot=2026-09-23 rows=1141
+
+warehouse summary for snapshot_date=2026-09-23
+table                   rows
+dim_placement           1735
+dim_banner              1141
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-16=1721, 2026-09-17=1721, 2026-09-18=1724, 2026-09-19=1725, 2026-09-20=1726, 2026-09-21=1726, 2026-09-22=1734, 2026-09-23=1735, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-16=1094, 2026-09-17=1101, 2026-09-18=1101, 2026-09-19=1101, 2026-09-20=1101, 2026-09-21=1116, 2026-09-22=1129, 2026-09-23=1141, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-23 requests_with_null_placement_id=34
+[quality] fact_request dt=2026-09-23 requests_without_dim_placement=4
+[quality] fact_impression dt=2026-09-23 duplicate_fids=2463; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-23 rows_raw=52442 rows_deduped=46621
+[quality] fact_impression dt=2026-09-23 impressions_without_dim_banner=229
+[quality] fact_impression dt=2026-09-23 impressions_without_fact_request=1
+[quality] fact_impression dt=2026-09-23 impressions_without_click=45442
+[quality] fact_impression dt=2026-09-23 impressions_without_postback=46571
+
+fact summary for dt=2026-09-23
+  fact_request: rows=44641 distinct_request_id=44641 without_dim_placement=38
+  fact_impression: rows=46621 distinct_fid=46621 clicks=1179 conversions=50 revenue=1097.1199999999992
+  fact_impression orphans: without_dim_banner=229 without_fact_request=1 without_click=45442 without_postback=46571 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-23 rows=46621 request_missing=1 amount_missing=14180 currency_missing=12543 fx_rate_missing=8
+[mart] wrote output/mart/ml_training_table dt=2026-09-23
+
+ml mart summary for dt=2026-09-23
+  rows=46621 distinct_fid=46621
+  amount_usd_null=14733 (31.60%) device_type_null=0 device_type_unknown=1 (0.00%)
+  clicks=1179 conversions=50
+
+staging summary for dt=2026-09-24
+table                   status          rows
+requests                loaded         45202
+impressions             loaded         54463
+clicks                  loaded          2341
+postbacks               loaded            69
+orders                  loaded         23412
+placement               loaded          1739
+site                    loaded          1699
+publisher               loaded            33
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1142
+campaign                loaded           327
+advertiser              loaded           180
+site_enrichment         loaded          1458
+campaign_enrichment     loaded           282
+TOTAL                                 132480
+[quality] placement snapshot=2026-09-24 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-24 rows_raw=1739 rows_deduped=1738
+[warehouse] dim_placement snapshot=2026-09-24 rows=1738[Stage 49453:>                                                      (0 + 1) / 1]                                                                                [Stage 49696:(3 + 30) / 33][Stage 49698:>(0 + 1) / 1][Stage 49700:>(0 + 1) / 1]                                                                                [Stage 49741:>                                                    (0 + 10) / 10][Stage 49741:================>                                     (3 + 7) / 10][Stage 49745:>                                                      (0 + 3) / 3][Stage 49745:==================>                                    (1 + 2) / 3]                                                                                [Stage 49851:>              (0 + 4) / 4][Stage 49852:>              (0 + 4) / 4][Stage 49851:===>           (1 + 3) / 4][Stage 49852:>              (0 + 4) / 4][Stage 49851:=======>       (2 + 2) / 4][Stage 49852:=======>       (2 + 2) / 4][Stage 49851:===========>   (3 + 1) / 4][Stage 49852:===========>   (3 + 1) / 4]                                                                                [Stage 49936:>              (0 + 4) / 4][Stage 49937:>              (0 + 4) / 4][Stage 49936:===========>   (3 + 1) / 4][Stage 49937:=======>       (2 + 2) / 4][Stage 49936:===========>   (3 + 1) / 4][Stage 49937:===========>   (3 + 1) / 4]26/12/11 20:54:15 WARN DAGScheduler: Broadcasting large task binary with size 1239.8 KiB
+                                                                                [Stage 49992:=====================>                                (4 + 6) / 10][Stage 50004:>              (0 + 4) / 4][Stage 50005:>              (0 + 4) / 4][Stage 50004:=======>       (2 + 2) / 4][Stage 50005:===>           (1 + 3) / 4][Stage 50004:===========>   (3 + 1) / 4][Stage 50005:===========>   (3 + 1) / 4]                                                                                [Stage 51311:>                                                    (0 + 10) / 10][Stage 51311:=====>                                                (1 + 9) / 10][Stage 51311:==========>                                           (2 + 8) / 10][Stage 51315:>                                                      (0 + 3) / 3][Stage 51315:====================================>                  (2 + 1) / 3]                                                                                [Stage 51386:(1 + 17) / 18][Stage 51387:(3 + 15) / 18][Stage 51390:(0 + 0) / 10]                                                                                [Stage 51408:>              (0 + 4) / 4][Stage 51409:>              (0 + 4) / 4][Stage 51408:===>           (1 + 3) / 4][Stage 51409:=======>       (2 + 2) / 4][Stage 51408:===========>   (3 + 1) / 4][Stage 51409:===========>   (3 + 1) / 4]                                                                                [Stage 51493:>              (0 + 4) / 4][Stage 51494:>              (0 + 4) / 4][Stage 51493:===>           (1 + 3) / 4][Stage 51494:===>           (1 + 3) / 4][Stage 51493:=======>       (2 + 2) / 4][Stage 51494:=======>       (2 + 2) / 4][Stage 51493:===========>   (3 + 1) / 4][Stage 51494:===========>   (3 + 1) / 4]26/12/11 20:55:09 WARN DAGScheduler: Broadcasting large task binary with size 1239.7 KiB
+                                                                                [Stage 51572:>              (0 + 4) / 4][Stage 51573:>              (0 + 4) / 4][Stage 51572:===>           (1 + 3) / 4][Stage 51573:===>           (1 + 3) / 4][Stage 51572:=======>       (2 + 2) / 4][Stage 51573:===>           (1 + 3) / 4][Stage 51572:===========>   (3 + 1) / 4][Stage 51573:===========>   (3 + 1) / 4]                                                                                
+[warehouse] dim_banner snapshot=2026-09-24 rows=1142
+
+warehouse summary for snapshot_date=2026-09-24
+table                   rows
+dim_placement           1738
+dim_banner              1142
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-16=1721, 2026-09-17=1721, 2026-09-18=1724, 2026-09-19=1725, 2026-09-20=1726, 2026-09-21=1726, 2026-09-22=1734, 2026-09-23=1735, 2026-09-24=1738, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-16=1094, 2026-09-17=1101, 2026-09-18=1101, 2026-09-19=1101, 2026-09-20=1101, 2026-09-21=1116, 2026-09-22=1129, 2026-09-23=1141, 2026-09-24=1142, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-24 requests_with_null_placement_id=42
+[quality] fact_request dt=2026-09-24 requests_without_dim_placement=4
+[quality] fact_impression dt=2026-09-24 duplicate_fids=3166; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-24 rows_raw=54463 rows_deduped=47455
+[quality] fact_impression dt=2026-09-24 impressions_without_dim_banner=177
+[quality] fact_impression dt=2026-09-24 impressions_without_fact_request=3
+[quality] fact_impression dt=2026-09-24 impressions_without_click=46234
+[quality] fact_impression dt=2026-09-24 impressions_without_postback=47409
+
+fact summary for dt=2026-09-24
+  fact_request: rows=45202 distinct_request_id=45202 without_dim_placement=46
+  fact_impression: rows=47455 distinct_fid=47455 clicks=1221 conversions=46 revenue=821.7899999999994
+  fact_impression orphans: without_dim_banner=177 without_fact_request=3 without_click=46234 without_postback=47409 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-24 rows=47455 request_missing=3 amount_missing=17950 currency_missing=16275 fx_rate_missing=11
+[mart] wrote output/mart/ml_training_table dt=2026-09-24
+
+ml mart summary for dt=2026-09-24
+  rows=47455 distinct_fid=47455
+  amount_usd_null=18494 (38.97%) device_type_null=0 device_type_unknown=3 (0.01%)
+  clicks=1221 conversions=46
+
+staging summary for dt=2026-09-25
+table                   status          rows
+requests                loaded         35365
+impressions             loaded         44189
+clicks                  loaded          2286
+postbacks               loaded            77
+orders                  loaded         18460
+placement               loaded          1742
+site                    loaded          1702
+publisher               loaded            33
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1148
+campaign                loaded           329
+advertiser              loaded           182
+site_enrichment         loaded          1458
+campaign_enrichment     loaded           282
+TOTAL                                 107386
+[quality] placement snapshot=2026-09-25 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-25 rows_raw=1742 rows_deduped=1741
+[warehouse] dim_placement snapshot=2026-09-25 rows=1741
+[warehouse] dim_banner snapshot=2026-09-25 rows=1148
+
+warehouse summary for snapshot_date=2026-09-25
+table                   rows
+dim_placement           1741
+dim_banner              1148
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-16=1721, 2026-09-17=1721, 2026-09-18=1724, 2026-09-19=1725, 2026-09-20=1726, 2026-09-21=1726, 2026-09-22=1734, 2026-09-23=1735, 2026-09-24=1738, 2026-09-25=1741, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-16=1094, 2026-09-17=1101, 2026-09-18=1101, 2026-09-19=1101, 2026-09-20=1101, 2026-09-21=1116, 2026-09-22=1129, 2026-09-23=1141, 2026-09-24=1142, 2026-09-25=1148, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-25 null_request_id=10
+[quality] fact_request dt=2026-09-25 requests_with_null_placement_id=32
+[quality] fact_request dt=2026-09-25 requests_without_dim_placement=6
+[quality] fact_impression dt=2026-09-25 duplicate_fids=2574; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-25 rows_raw=44189 rows_deduped=38301
+[quality] fact_impression dt=2026-09-25 impressions_without_dim_banner=176
+[quality] fact_impression dt=2026-09-25 impressions_without_fact_request=13
+[quality] fact_impression dt=2026-09-25 impressions_without_click=37051
+[quality] fact_impression dt=2026-09-25 impressions_without_postback=38229
+
+fact summary for dt=2026-09-25
+  fact_request: rows=35355 distinct_request_id=35355 without_dim_placement=38
+  fact_impression: rows=38301 distinct_fid=38301 clicks=1250 conversions=72 revenue=1576.3300000000002
+  fact_impression orphans: without_dim_banner=176 without_fact_request=13 without_click=37051 without_postback=38229 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-25 rows=38301 request_missing=13 amount_missing=14539 currency_missing=13547 fx_rate_missing=1
+[mart] wrote output/mart/ml_training_table dt=2026-09-25
+
+ml mart summary for dt=2026-09-25
+  rows=38301 distinct_fid=38301
+  amount_usd_null=15144 (39.54%) device_type_null=0 device_type_unknown=13 (0.03%)
+  clicks=1250 conversions=72
+
+staging summary for dt=2026-09-26
+table                   status          rows
+requests                loaded         31277
+impressions             loaded         38324
+clicks                  loaded          2085
+postbacks               loaded            77
+orders                  loaded         18179
+placement               loaded          1742
+site                    loaded          1702
+publisher               loaded            33
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1151
+campaign                loaded           330
+advertiser              loaded           183
+site_enrichment         loaded          1458
+campaign_enrichment     loaded           282
+TOTAL                                  96956
+[quality] placement snapshot=2026-09-26 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-26 rows_raw=1742 rows_deduped=1741
+[warehouse] dim_placement snapshot=2026-09-26 rows=1741
+[warehouse] dim_banner snapshot=2026-09-26 rows=1151
+
+warehouse summary for snapshot_date=2026-09-26
+table                   rows
+dim_placement           1741
+dim_banner              1151
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-16=1721, 2026-09-17=1721, 2026-09-18=1724, 2026-09-19=1725, 2026-09-20=1726, 2026-09-21=1726, 2026-09-22=1734, 2026-09-23=1735, 2026-09-24=1738, 2026-09-25=1741, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787[Stage 52878:>                                                    (0 + 10) / 10][Stage 52878:================>                                     (3 + 7) / 10][Stage 52882:>                                                      (0 + 3) / 3][Stage 52882:====================================>                  (2 + 1) / 3]                                                                                [Stage 52975:>              (0 + 4) / 4][Stage 52976:>              (0 + 4) / 4][Stage 52975:===>           (1 + 3) / 4][Stage 52976:>              (0 + 4) / 4][Stage 52975:===========>   (3 + 1) / 4][Stage 52976:===========>   (3 + 1) / 4]                                                                                [Stage 53062:>              (0 + 4) / 4][Stage 53063:>              (0 + 4) / 4][Stage 53062:===========>   (3 + 1) / 4][Stage 53063:===========>   (3 + 1) / 4]26/12/11 20:55:59 WARN DAGScheduler: Broadcasting large task binary with size 1239.6 KiB
+                                                                                [Stage 53130:>              (0 + 4) / 4][Stage 53131:>              (0 + 4) / 4][Stage 53130:=======>       (2 + 2) / 4][Stage 53131:=======>       (2 + 2) / 4]                                                                                [Stage 54488:>                                                    (0 + 10) / 10][Stage 54488:==========>                                           (2 + 8) / 10][Stage 54492:==================>                                    (1 + 2) / 3][Stage 54492:====================================>                  (2 + 1) / 3]                                                                                [Stage 54561:(35 + 1) / 36][Stage 54562:(0 + 31) / 36][Stage 54563:(0 + 0) / 18][Stage 54562:(26 + 10) / 36][Stage 54563:(0 + 18) / 18][Stage 54564:(0 + 4) / 18]                                                                                [Stage 54585:>              (0 + 3) / 3][Stage 54586:>              (0 + 3) / 3][Stage 54585:==========>    (2 + 1) / 3][Stage 54586:=====>         (1 + 2) / 3][Stage 54585:==========>    (2 + 1) / 3][Stage 54586:==========>    (2 + 1) / 3]                                                                                [Stage 54647:(0 + 32) / 36][Stage 54648:(0 + 0) / 18][Stage 54649:(0 + 0) / 18]                                                                                [Stage 54658:>                                                    (0 + 10) / 10][Stage 54658:================================>                     (6 + 4) / 10][Stage 54670:>              (0 + 3) / 3][Stage 54671:>              (0 + 3) / 3][Stage 54670:=====>         (1 + 2) / 3][Stage 54671:=====>         (1 + 2) / 3][Stage 54670:==========>    (2 + 1) / 3][Stage 54671:==========>    (2 + 1) / 3]26/12/11 20:56:53 WARN DAGScheduler: Broadcasting large task binary with size 1239.5 KiB
+                                                                                [Stage 54715:(12 + 24) / 36][Stage 54716:(0 + 8) / 18][Stage 54717:(0 + 0) / 18]                                                                                [Stage 54738:>              (0 + 3) / 3][Stage 54739:>              (0 + 3) / 3][Stage 54738:=====>         (1 + 2) / 3][Stage 54739:=====>         (1 + 2) / 3][Stage 54738:==========>    (2 + 1) / 3][Stage 54739:==========>    (2 + 1) / 3]                                                                                
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-16=1094, 2026-09-17=1101, 2026-09-18=1101, 2026-09-19=1101, 2026-09-20=1101, 2026-09-21=1116, 2026-09-22=1129, 2026-09-23=1141, 2026-09-24=1142, 2026-09-25=1148, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-26 requests_with_null_placement_id=31
+[quality] fact_request dt=2026-09-26 requests_without_dim_placement=5
+[quality] fact_impression dt=2026-09-26 duplicate_fids=2216; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-26 rows_raw=38324 rows_deduped=33482
+[quality] fact_impression dt=2026-09-26 impressions_without_dim_banner=149
+[quality] fact_impression dt=2026-09-26 impressions_without_fact_request=6
+[quality] fact_impression dt=2026-09-26 impressions_without_click=32419
+[quality] fact_impression dt=2026-09-26 impressions_without_postback=33412
+
+fact summary for dt=2026-09-26
+  fact_request: rows=31277 distinct_request_id=31277 without_dim_placement=36
+  fact_impression: rows=33482 distinct_fid=33482 clicks=1063 conversions=70 revenue=1247.0399999999997
+  fact_impression orphans: without_dim_banner=149 without_fact_request=6 without_click=32419 without_postback=33412 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-26 rows=33482 request_missing=6 amount_missing=12230 currency_missing=11295 fx_rate_missing=9
+[mart] wrote output/mart/ml_training_table dt=2026-09-26
+
+ml mart summary for dt=2026-09-26
+  rows=33482 distinct_fid=33482
+  amount_usd_null=12641 (37.75%) device_type_null=0 device_type_unknown=6 (0.02%)
+  clicks=1063 conversions=70
+
+staging summary for dt=2026-09-27
+table                   status          rows
+requests                loaded         29903
+impressions             loaded         38190
+clicks                  loaded          2136
+postbacks               loaded            62
+orders                  loaded         17710
+placement               loaded          1744
+site                    loaded          1704
+publisher               loaded            33
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1163
+campaign                loaded           333
+advertiser              loaded           185
+site_enrichment         loaded          1458
+campaign_enrichment     loaded           282
+TOTAL                                  95036
+[quality] placement snapshot=2026-09-27 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-27 rows_raw=1744 rows_deduped=1743
+[warehouse] dim_placement snapshot=2026-09-27 rows=1743
+[warehouse] dim_banner snapshot=2026-09-27 rows=1163
+
+warehouse summary for snapshot_date=2026-09-27
+table                   rows
+dim_placement           1743
+dim_banner              1163
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-16=1721, 2026-09-17=1721, 2026-09-18=1724, 2026-09-19=1725, 2026-09-20=1726, 2026-09-21=1726, 2026-09-22=1734, 2026-09-23=1735, 2026-09-24=1738, 2026-09-25=1741, 2026-09-26=1741, 2026-09-27=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-16=1094, 2026-09-17=1101, 2026-09-18=1101, 2026-09-19=1101, 2026-09-20=1101, 2026-09-21=1116, 2026-09-22=1129, 2026-09-23=1141, 2026-09-24=1142, 2026-09-25=1148, 2026-09-26=1151, 2026-09-27=1163, 2026-10-25=1344
+[quality] fact_request dt=2026-09-27 requests_with_null_placement_id=26
+[quality] fact_request dt=2026-09-27 requests_without_dim_placement=5
+[quality] fact_impression dt=2026-09-27 duplicate_fids=2472; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-27 rows_raw=38190 rows_deduped=31950
+[quality] fact_impression dt=2026-09-27 impressions_without_dim_banner=85
+[quality] fact_impression dt=2026-09-27 impressions_without_click=30992
+[quality] fact_impression dt=2026-09-27 impressions_without_postback=31898
+
+fact summary for dt=2026-09-27
+  fact_request: rows=29903 distinct_request_id=29903 without_dim_placement=31
+  fact_impression: rows=31950 distinct_fid=31950 clicks=958 conversions=52 revenue=1014.4099999999995
+  fact_impression orphans: without_dim_banner=85 without_fact_request=0 without_click=30992 without_postback=31898 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-27 rows=31950 request_missing=0 amount_missing=12214 currency_missing=10965 fx_rate_missing=14
+[mart] wrote output/mart/ml_training_table dt=2026-09-27
+
+ml mart summary for dt=2026-09-27
+  rows=31950 distinct_fid=31950
+  amount_usd_null=12544 (39.26%) device_type_null=0 device_type_unknown=0 (0.00%)
+  clicks=958 conversions=52
+
+staging summary for dt=2026-09-28
+table                   status          rows
+requests                loaded         30354
+impressions             loaded         39142
+clicks                  loaded          1882
+postbacks               loaded            66
+orders                  loaded         16082
+placement               loaded          1744
+site                    loaded          1704
+publisher               loaded            33
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1172
+campaign                loaded           334
+advertiser              loaded           185
+site_enrichment         loaded          1458
+campaign_enrichment     loaded           282
+TOTAL                                  94571
+[quality] placement snapshot=2026-09-28 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-28 rows_raw=1744 rows_deduped=1743
+[warehouse] dim_placement snapshot=2026-09-28 rows=1743
+[warehouse] dim_banner snapshot=2026-09-28 rows=1172
+
+warehouse summary for snapshot_date=2026-09-28
+table                   rows
+dim_placement           1743
+dim_banner              1172
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-16=1721, 2026-09-17=1721, 2026-09-18=1724, 2026-09-19=1725, 2026-09-20=1726, 2026-09-21=1726, 2026-09-22=1734, 2026-09-23=1735, 2026-09-24=1738, 2026-09-25=1741, 2026-09-26=1741, 2026-09-27=1743, 2026-09-28=1743, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-16=1094, 2026-09-17=1101, 2026-09-18=1101, 2026-09-19=1101, 2026-09-20=1101, 2026-09-21=1116, 2026-09-22=1129, 2026-09-23=1141, 2026-09-24=1142, 2026-09-25=1148, 2026-09-26=1151, 2026-09-27=1163, 2026-09-28=1172, 2026-10-25=1344[Stage 56136:======================>                             (16 + 21) / 37]                                                                                [Stage 56160:>                                                    (0 + 10) / 10]                                                                                [Stage 56180:>                                                    (0 + 10) / 10][Stage 56180:==========>                                           (2 + 8) / 10][Stage 56180:================>                                     (3 + 7) / 10][Stage 56184:>                                                      (0 + 3) / 3]                                                                                [Stage 56254:(31 + 6) / 37][Stage 56255:(4 + 15) / 19][Stage 56256:(0 + 11) / 19]                                                                                [Stage 56277:>              (0 + 3) / 3][Stage 56278:>              (0 + 3) / 3][Stage 56277:==========>    (2 + 1) / 3][Stage 56278:==========>    (2 + 1) / 3]                                                                                [Stage 56339:(1 + 32) / 37][Stage 56340:(0 + 0) / 19][Stage 56341:(0 + 0) / 19][Stage 56340:(5 + 14) / 19][Stage 56341:(12 + 7) / 19][Stage 56344:(0 + 10) / 10]                                                                                [Stage 56362:>              (0 + 3) / 3][Stage 56363:>              (0 + 3) / 3][Stage 56362:==========>    (2 + 1) / 3][Stage 56363:=====>         (1 + 2) / 3][Stage 56362:==========>    (2 + 1) / 3][Stage 56363:==========>    (2 + 1) / 3]26/12/11 20:57:51 WARN DAGScheduler: Broadcasting large task binary with size 1239.5 KiB
+                                                                                [Stage 56406:(34 + 3) / 37][Stage 56407:(2 + 29) / 37][Stage 56408:(0 + 0) / 19]                                                                                [Stage 56430:>              (0 + 3) / 3][Stage 56431:>              (0 + 3) / 3][Stage 56430:=====>         (1 + 2) / 3][Stage 56431:=====>         (1 + 2) / 3][Stage 56430:==========>    (2 + 1) / 3][Stage 56431:==========>    (2 + 1) / 3][Stage 56431:====================================>                  (2 + 1) / 3]                                                                                [Stage 56462:>                                                      (0 + 1) / 1]                                                                                [Stage 57743:>                                                    (0 + 10) / 10][Stage 57743:=====>                                                (1 + 9) / 10][Stage 57743:================>                                     (3 + 7) / 10][Stage 57747:>                                                      (0 + 3) / 3][Stage 57747:====================================>                  (2 + 1) / 3]                                                                                [Stage 57817:(28 + 10) / 38][Stage 57818:(2 + 17) / 19][Stage 57819:(0 + 5) / 19]                                                                                [Stage 57840:>              (0 + 4) / 4][Stage 57841:>              (0 + 4) / 4][Stage 57840:===>           (1 + 3) / 4][Stage 57841:===>           (1 + 3) / 4][Stage 57840:=======>       (2 + 2) / 4][Stage 57841:=======>       (2 + 2) / 4][Stage 57840:===========>   (3 + 1) / 4][Stage 57841:===========>   (3 + 1) / 4]                                                                                [Stage 57901:(34 + 4) / 38][Stage 57902:(0 + 28) / 38][Stage 57903:(0 + 0) / 19][Stage 57902:(32 + 6) / 38][Stage 57903:(6 + 13) / 19][Stage 57904:(0 + 13) / 19]                                                                                [Stage 57925:>              (0 + 4) / 4][Stage 57926:>              (0 + 4) / 4][Stage 57925:=======>       (2 + 2) / 4][Stage 57926:=======>       (2 + 2) / 4][Stage 57925:===========>   (3 + 1) / 4][Stage 57926:===========>   (3 + 1) / 4]26/12/11 20:58:46 WARN DAGScheduler: Broadcasting large task binary with size 1239.6 KiB
+                                                                                [Stage 57970:(16 + 22) / 38][Stage 57971:(0 + 10) / 19][Stage 57972:(0 + 0) / 19]                                                                                [Stage 57993:>              (0 + 4) / 4][Stage 57994:>              (0 + 4) / 4][Stage 57993:=======>       (2 + 2) / 4][Stage 57994:=======>       (2 + 2) / 4][Stage 57993:===========>   (3 + 1) / 4][Stage 57994:=======>       (2 + 2) / 4][Stage 57993:===========>   (3 + 1) / 4][Stage 57994:===========>   (3 + 1) / 4]                                                                                [Stage 58053:=>                                                   (1 + 32) / 50]                                                                                [Stage 59052:>                                                      (0 + 1) / 1]                                                                                
+[quality] fact_request dt=2026-09-28 requests_with_null_placement_id=30
+[quality] fact_request dt=2026-09-28 requests_without_dim_placement=6
+[quality] fact_impression dt=2026-09-28 duplicate_fids=2441; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-28 rows_raw=39142 rows_deduped=33138
+[quality] fact_impression dt=2026-09-28 impressions_without_dim_banner=142
+[quality] fact_impression dt=2026-09-28 impressions_without_fact_request=1
+[quality] fact_impression dt=2026-09-28 impressions_without_click=32152
+[quality] fact_impression dt=2026-09-28 impressions_without_postback=33081
+
+fact summary for dt=2026-09-28
+  fact_request: rows=30354 distinct_request_id=30354 without_dim_placement=36
+  fact_impression: rows=33138 distinct_fid=33138 clicks=986 conversions=57 revenue=1115.9499999999994
+  fact_impression orphans: without_dim_banner=142 without_fact_request=1 without_click=32152 without_postback=33081 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-28 rows=33138 request_missing=1 amount_missing=11810 currency_missing=11180 fx_rate_missing=10
+[mart] wrote output/mart/ml_training_table dt=2026-09-28
+
+ml mart summary for dt=2026-09-28
+  rows=33138 distinct_fid=33138
+  amount_usd_null=12370 (37.33%) device_type_null=0 device_type_unknown=1 (0.00%)
+  clicks=986 conversions=57
+
+staging summary for dt=2026-09-29
+table                   status          rows
+requests                loaded         33574
+impressions             loaded         44148
+clicks                  loaded          2057
+postbacks               loaded            68
+orders                  loaded         16166
+placement               loaded          1748
+site                    loaded          1708
+publisher               loaded            34
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1184
+campaign                loaded           338
+advertiser              loaded           188
+site_enrichment         loaded          1458
+campaign_enrichment     loaded           282
+TOTAL                                 103086
+[quality] placement snapshot=2026-09-29 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-29 rows_raw=1748 rows_deduped=1747
+[warehouse] dim_placement snapshot=2026-09-29 rows=1747
+[warehouse] dim_banner snapshot=2026-09-29 rows=1184
+
+warehouse summary for snapshot_date=2026-09-29
+table                   rows
+dim_placement           1747
+dim_banner              1184
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-16=1721, 2026-09-17=1721, 2026-09-18=1724, 2026-09-19=1725, 2026-09-20=1726, 2026-09-21=1726, 2026-09-22=1734, 2026-09-23=1735, 2026-09-24=1738, 2026-09-25=1741, 2026-09-26=1741, 2026-09-27=1743, 2026-09-28=1743, 2026-09-29=1747, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-16=1094, 2026-09-17=1101, 2026-09-18=1101, 2026-09-19=1101, 2026-09-20=1101, 2026-09-21=1116, 2026-09-22=1129, 2026-09-23=1141, 2026-09-24=1142, 2026-09-25=1148, 2026-09-26=1151, 2026-09-27=1163, 2026-09-28=1172, 2026-09-29=1184, 2026-10-25=1344
+[quality] fact_request dt=2026-09-29 requests_with_null_placement_id=36
+[quality] fact_request dt=2026-09-29 requests_without_dim_placement=5
+[quality] fact_impression dt=2026-09-29 duplicate_fids=3196; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-09-29 rows_raw=44148 rows_deduped=37694
+[quality] fact_impression dt=2026-09-29 impressions_without_dim_banner=171
+[quality] fact_impression dt=2026-09-29 impressions_without_fact_request=1
+[quality] fact_impression dt=2026-09-29 impressions_without_click=36615
+[quality] fact_impression dt=2026-09-29 impressions_without_postback=37633
+
+fact summary for dt=2026-09-29
+  fact_request: rows=33574 distinct_request_id=33574 without_dim_placement=41
+  fact_impression: rows=37694 distinct_fid=37694 clicks=1079 conversions=61 revenue=1730.7999999999995
+  fact_impression orphans: without_dim_banner=171 without_fact_request=1 without_click=36615 without_postback=37633 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-29 rows=37694 request_missing=1 amount_missing=16799 currency_missing=16204 fx_rate_missing=34
+[mart] wrote output/mart/ml_training_table dt=2026-09-29
+
+ml mart summary for dt=2026-09-29
+  rows=37694 distinct_fid=37694
+  amount_usd_null=17372 (46.09%) device_type_null=0 device_type_unknown=1 (0.00%)
+  clicks=1079 conversions=61
+
+staging summary for dt=2026-09-30
+table                   status          rows
+requests                loaded         30665
+impressions             loaded         39935
+clicks                  loaded          1738
+postbacks               loaded            57
+orders                  loaded         16156
+placement               loaded          1749
+site                    loaded          1709
+publisher               loaded            34
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1201
+campaign                loaded           343
+advertiser              loaded           189
+site_enrichment         loaded          1458
+campaign_enrichment     loaded           304
+TOTAL                                  95671
+[quality] placement snapshot=2026-09-30 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-09-30 rows_raw=1749 rows_deduped=1748
+[warehouse] dim_placement snapshot=2026-09-30 rows=1748
+[warehouse] dim_banner snapshot=2026-09-30 rows=1201
+
+warehouse summary for snapshot_date=2026-09-30
+table                   rows
+dim_placement           1748
+dim_banner              1201
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-16=1721, 2026-09-17=1721, 2026-09-18=1724, 2026-09-19=1725, 2026-09-20=1726, 2026-09-21=1726, 2026-09-22=1734, 2026-09-23=1735, 2026-09-24=1738, 2026-09-25=1741, 2026-09-26=1741, 2026-09-27=1743, 2026-09-28=1743, 2026-09-29=1747, 2026-09-30=1748, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-16=1094, 2026-09-17=1101, 2026-09-18=1101, 2026-09-19=1101, 2026-09-20=1101, 2026-09-21=1116, 2026-09-22=1129, 2026-09-23=1141, 2026-09-24=1142, 2026-09-25=1148, 2026-09-26=1151, 2026-09-27=1163, 2026-09-28=1172, 2026-09-29=1184, 2026-09-30=1201, 2026-10-25=1344
+[quality] fact_request dt=2026-09-30 requests_with_null_placement_id=23
+[quality] fact_request dt=2026-09-30 requests_without_dim_placement=7
+[quality] fact_impression dt=2026-09-30 duplicate_fids=2624; keeping one row per fid (created_at, impression_id desc)[Stage 59325:=====>                                                (1 + 9) / 10][Stage 59329:>                                                      (0 + 3) / 3][Stage 59329:====================================>                  (2 + 1) / 3]                                                                                [Stage 59399:(26 + 13) / 39][Stage 59400:(0 + 19) / 20][Stage 59403:(0 + 0) / 10]                                                                                [Stage 59422:>              (0 + 3) / 3][Stage 59423:>              (0 + 3) / 3][Stage 59422:==========>    (2 + 1) / 3][Stage 59423:==========>    (2 + 1) / 3]                                                                                [Stage 59484:(4 + 32) / 39][Stage 59485:(0 + 0) / 20][Stage 59486:(0 + 0) / 20]                                                                                [Stage 59507:>              (0 + 3) / 3][Stage 59508:>              (0 + 3) / 3][Stage 59507:==========>    (2 + 1) / 3][Stage 59508:==========>    (2 + 1) / 3]26/12/11 20:59:43 WARN DAGScheduler: Broadcasting large task binary with size 1239.5 KiB
+                                                                                [Stage 59552:(16 + 23) / 39][Stage 59553:(1 + 9) / 20][Stage 59554:(0 + 0) / 20]                                                                                [Stage 59575:>              (0 + 3) / 3][Stage 59576:>              (0 + 3) / 3][Stage 59575:==========>    (2 + 1) / 3][Stage 59576:==========>    (2 + 1) / 3]                                                                                [Stage 60836:(0 + 32) / 39][Stage 60838:>(0 + 0) / 1][Stage 60840:>(0 + 0) / 1]                                                                                [Stage 60880:>                                                    (0 + 10) / 10][Stage 60880:=====================>                                (4 + 6) / 10][Stage 60884:>                                                      (0 + 3) / 3][Stage 60884:====================================>                  (2 + 1) / 3]                                                                                [Stage 60954:(24 + 15) / 39][Stage 60955:(0 + 17) / 20][Stage 60956:(0 + 0) / 20]                                                                                [Stage 60977:>              (0 + 3) / 3][Stage 60978:>              (0 + 3) / 3][Stage 60977:==========>    (2 + 1) / 3][Stage 60978:==========>    (2 + 1) / 3]                                                                                [Stage 61041:(19 + 20) / 39][Stage 61044:(0 + 10) / 10][Stage 61046:>(0 + 1) / 1]                                                                                [Stage 61062:>              (0 + 3) / 3][Stage 61063:>              (0 + 3) / 3][Stage 61062:=====>         (1 + 2) / 3][Stage 61063:=====>         (1 + 2) / 3][Stage 61062:====================================>                  (2 + 1) / 3]26/12/11 21:00:39 WARN DAGScheduler: Broadcasting large task binary with size 1239.5 KiB
+                                                                                [Stage 61130:>              (0 + 3) / 3][Stage 61131:>              (0 + 3) / 3][Stage 61130:==========>    (2 + 1) / 3][Stage 61131:=====>         (1 + 2) / 3]                                                                                
+[quality] fact_impression dt=2026-09-30 rows_raw=39935 rows_deduped=33636
+[quality] fact_impression dt=2026-09-30 impressions_without_dim_banner=150
+[quality] fact_impression dt=2026-09-30 impressions_without_fact_request=3
+[quality] fact_impression dt=2026-09-30 impressions_without_click=32641
+[quality] fact_impression dt=2026-09-30 impressions_without_postback=33589
+
+fact summary for dt=2026-09-30
+  fact_request: rows=30665 distinct_request_id=30665 without_dim_placement=30
+  fact_impression: rows=33636 distinct_fid=33636 clicks=995 conversions=47 revenue=1040.9899999999996
+  fact_impression orphans: without_dim_banner=150 without_fact_request=3 without_click=32641 without_postback=33589 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-09-30 rows=33636 request_missing=3 amount_missing=13079 currency_missing=12522 fx_rate_missing=6
+[mart] wrote output/mart/ml_training_table dt=2026-09-30
+
+ml mart summary for dt=2026-09-30
+  rows=33636 distinct_fid=33636
+  amount_usd_null=13640 (40.55%) device_type_null=0 device_type_unknown=3 (0.01%)
+  clicks=995 conversions=47
+
+staging summary for dt=2026-10-01
+table                   status          rows
+requests                loaded         24312
+impressions             loaded         34628
+clicks                  loaded          1817
+postbacks               loaded            62
+orders                  loaded          9720
+placement               loaded          1753
+site                    loaded          1713
+publisher               loaded            34
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1208
+campaign                loaded           345
+advertiser              loaded           191
+site_enrichment         loaded          1464
+campaign_enrichment     loaded           335
+TOTAL                                  77715
+[quality] placement snapshot=2026-10-01 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-10-01 rows_raw=1753 rows_deduped=1752
+[warehouse] dim_placement snapshot=2026-10-01 rows=1752
+[warehouse] dim_banner snapshot=2026-10-01 rows=1208
+
+warehouse summary for snapshot_date=2026-10-01
+table                   rows
+dim_placement           1752
+dim_banner              1208
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-16=1721, 2026-09-17=1721, 2026-09-18=1724, 2026-09-19=1725, 2026-09-20=1726, 2026-09-21=1726, 2026-09-22=1734, 2026-09-23=1735, 2026-09-24=1738, 2026-09-25=1741, 2026-09-26=1741, 2026-09-27=1743, 2026-09-28=1743, 2026-09-29=1747, 2026-09-30=1748, 2026-10-01=1752, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-16=1094, 2026-09-17=1101, 2026-09-18=1101, 2026-09-19=1101, 2026-09-20=1101, 2026-09-21=1116, 2026-09-22=1129, 2026-09-23=1141, 2026-09-24=1142, 2026-09-25=1148, 2026-09-26=1151, 2026-09-27=1163, 2026-09-28=1172, 2026-09-29=1184, 2026-09-30=1201, 2026-10-01=1208, 2026-10-25=1344
+[quality] fact_request dt=2026-10-01 requests_with_null_placement_id=27
+[quality] fact_request dt=2026-10-01 requests_without_dim_placement=8
+[quality] fact_impression dt=2026-10-01 duplicate_fids=3152; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-10-01 rows_raw=34628 rows_deduped=27956
+[quality] fact_impression dt=2026-10-01 impressions_without_dim_banner=251
+[quality] fact_impression dt=2026-10-01 impressions_without_fact_request=5
+[quality] fact_impression dt=2026-10-01 impressions_without_click=26787
+[quality] fact_impression dt=2026-10-01 impressions_without_postback=27904
+
+fact summary for dt=2026-10-01
+  fact_request: rows=24312 distinct_request_id=24312 without_dim_placement=35
+  fact_impression: rows=27956 distinct_fid=27956 clicks=1169 conversions=52 revenue=1183.74
+  fact_impression orphans: without_dim_banner=251 without_fact_request=5 without_click=26787 without_postback=27904 invalid_fid=0
+
+fx cache: rows=100 currencies=25 rate_dates=2026-08-24..2026-10-23
+[quality] ml_mart dt=2026-10-01 rows=27956 request_missing=5 amount_missing=15504 currency_missing=15435 fx_rate_missing=7
+[mart] wrote output/mart/ml_training_table dt=2026-10-01
+
+ml mart summary for dt=2026-10-01
+  rows=27956 distinct_fid=27956
+  amount_usd_null=16137 (57.72%) device_type_null=0 device_type_unknown=5 (0.02%)
+  clicks=1169 conversions=52
+
+staging summary for dt=2026-10-02
+table                   status          rows
+requests                loaded         22866
+impressions             loaded         30352
+clicks                  loaded          1609
+postbacks               loaded            65
+orders                  loaded         12091
+placement               loaded          1755
+site                    loaded          1715
+publisher               loaded            34
+platform                loaded            18
+category                loaded           115
+banner                  loaded          1232
+campaign                loaded           351
+advertiser              loaded           197
+site_enrichment         loaded          1547
+campaign_enrichment     loaded           341
+TOTAL                                  74288
+[quality] placement snapshot=2026-10-02 duplicate_ids=1; keeping one row per id (updated_at desc tie-break)
+[quality] placement snapshot=2026-10-02 rows_raw=1755 rows_deduped=1754
+[warehouse] dim_placement snapshot=2026-10-02 rows=1754
+[warehouse] dim_banner snapshot=2026-10-02 rows=1232
+
+warehouse summary for snapshot_date=2026-10-02
+table                   rows
+dim_placement           1754
+dim_banner              1232
+snapshots currently in Delta:
+  dim_placement: 2026-08-24=1656, 2026-08-25=1665, 2026-08-26=1669, 2026-08-27=1671, 2026-08-28=1671, 2026-08-29=1673, 2026-08-30=1674, 2026-08-31=1675, 2026-09-01=1677, 2026-09-02=1680, 2026-09-03=1681, 2026-09-04=1684, 2026-09-05=1688, 2026-09-06=1691, 2026-09-07=1694, 2026-09-08=1696, 2026-09-09=1701, 2026-09-10=1702, 2026-09-11=1708, 2026-09-12=1710, 2026-09-13=1710, 2026-09-14=1711, 2026-09-15=1717, 2026-09-16=1721, 2026-09-17=1721, 2026-09-18=1724, 2026-09-19=1725, 2026-09-20=1726, 2026-09-21=1726, 2026-09-22=1734, 2026-09-23=1735, 2026-09-24=1738, 2026-09-25=1741, 2026-09-26=1741, 2026-09-27=1743, 2026-09-28=1743, 2026-09-29=1747, 2026-09-30=1748, 2026-10-01=1752, 2026-10-02=1754, 2026-10-25=1787
+  dim_banner: 2026-08-24=975, 2026-08-25=988, 2026-08-26=989, 2026-08-27=994, 2026-08-28=994, 2026-08-29=994, 2026-08-30=994, 2026-08-31=994, 2026-09-01=1000, 2026-09-02=1002, 2026-09-03=1005, 2026-09-04=1019, 2026-09-05=1019, 2026-09-06=1019, 2026-09-07=1025, 2026-09-08=1035, 2026-09-09=1040, 2026-09-10=1051, 2026-09-11=1060, 2026-09-12=1060, 2026-09-13=1060, 2026-09-14=1065, 2026-09-15=1076, 2026-09-16=1094, 2026-09-17=1101, 2026-09-18=1101, 2026-09-19=1101, 2026-09-20=1101, 2026-09-21=1116, 2026-09-22=1129, 2026-09-23=1141, 2026-09-24=1142, 2026-09-25=1148, 2026-09-26=1151, 2026-09-27=1163, 2026-09-28=1172, 2026-09-29=1184, 2026-09-30=1201, 2026-10-01=1208, 2026-10-02=1232, 2026-10-25=1344
+[quality] fact_request dt=2026-10-02 requests_with_null_placement_id=19
+[quality] fact_request dt=2026-10-02 requests_without_dim_placement=6
+[quality] fact_impression dt=2026-10-02 duplicate_fids=2176; keeping one row per fid (created_at, impression_id desc)
+[quality] fact_impression dt=2026-10-02 rows_raw=30352 rows_deduped=25539
+[quality] fact_impression dt=2026-10-02 impressions_without_dim_banner=226[Stage 62389:(0 + 32) / 40][Stage 62391:>(0 + 0) / 1][Stage 62393:>(0 + 0) / 1]                                                                                [Stage 62413:>                                                    (0 + 10) / 10]                                                                                [Stage 62433:>                                                    (0 + 10) / 10][Stage 62437:>                                                      (0 + 3) / 3][Stage 62437:====================================>                  (2 + 1) / 3]                                                                                [Stage 62510:(0 + 10) / 10][Stage 62512:(10 + 22) / 40][Stage 62514:>(0 + 0) / 1]                                                                                [Stage 62530:>              (0 + 2) / 2][Stage 62531:>              (0 + 2) / 2][Stage 62530:=======>       (1 + 1) / 2][Stage 62531:=======>       (1 + 1) / 2]                                                                                [Stage 62592:(36 + 4) / 40][Stage 62593:(0 + 21) / 21][Stage 62594:(0 + 7) / 21]                                                                                [Stage 62597:>                                                    (0 + 10) / 10][Stage 62615:>              (0 + 2) / 2][Stage 62616:>              (0 + 2) / 2][Stage 62615:=======>       (1 + 1) / 2][Stage 62616:=======>       (1 + 1) / 2]26/12/11 21:01:40 WARN DAGScheduler: Broadcasting large task binary with size 1239.3 KiB
+                                                                                [Stage 62662:(11 + 29) / 40][Stage 62665:(0 + 3) / 10][Stage 62667:>(0 + 0) / 1]                                                                                [Stage 62683:>              (0 + 2) / 2][Stage 62684:>              (0 + 2) / 2][Stage 62683:=======>       (1 + 1) / 2][Stage 62684:=======>       (1 + 1) / 2]                                                                                [Stage 62722:>                                                    (0 + 32) / 32]
